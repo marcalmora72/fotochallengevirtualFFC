@@ -468,6 +468,27 @@
       background: color-mix(in srgb, var(--surface-container-low) 88%, transparent);
       color: var(--on-surface); font: inherit; font-size: 1rem;
     }
+    .rival-photo-card { cursor: zoom-in; }
+    .photo-zoom {
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(0, 0, 0, 0.94);
+      display: flex; align-items: center; justify-content: center;
+      padding: var(--space-md);
+    }
+    .photo-zoom[hidden] { display: none; }
+    .photo-zoom-figure { margin: 0; display: flex; flex-direction: column; gap: var(--space-sm); align-items: center; }
+    .photo-zoom-frame {
+      width: min(92vw, calc(78vh * 2 / 3)); aspect-ratio: 2 / 3;
+      border-radius: var(--rounded-lg); overflow: hidden; background: #000;
+    }
+    .photo-zoom-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-zoom-caption { color: #edf3f5; font-family: var(--font-label); font-size: var(--label-size); text-align: center; }
+    .photo-zoom-close {
+      position: absolute; top: 14px; right: 14px;
+      width: 48px; height: 48px; border-radius: var(--rounded-full);
+      border: 1px solid rgba(255,255,255,0.4); background: rgba(0,0,0,0.5);
+      color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer;
+    }
     .home-score {
       margin-top: 4px;
       font-size: var(--subhead-size);
@@ -1745,7 +1766,7 @@
         </div>
 
         <div class="panel">
-          <div class="data-label">Comparativa amb rivals · mateix lloc, quatre fotos</div>
+          <div class="data-label">Comparativa amb rivals · mateix lloc, quatre fotos · toca una foto per ampliar-la</div>
           <div class="rivals-list" id="eval-rivals-list"></div>
         </div>
 
@@ -1811,6 +1832,14 @@
       <!-- Hidden File Input for manual photo selection -->
       <input type="file" id="manual-file-input" class="sr-only" accept="image/*" multiple onchange="handleManualFiles(this)">
     </main>
+
+    <div class="photo-zoom" id="photo-zoom" hidden onclick="closePhotoZoom()" role="dialog" aria-label="Foto ampliada">
+      <button type="button" class="photo-zoom-close" onclick="closePhotoZoom()" aria-label="Tancar foto ampliada">×</button>
+      <figure class="photo-zoom-figure">
+        <div class="photo-zoom-frame" id="photo-zoom-frame"></div>
+        <figcaption class="photo-zoom-caption" id="photo-zoom-caption"></figcaption>
+      </figure>
+    </div>
   </div>
 
   <api-shim></api-shim>
@@ -2020,7 +2049,23 @@
 
     // In-memory runtime assets (never persisted to setAppState)
     const loadedChallengeImages = new Map(); // challengeId -> { src, width, height, isRealFile }
-    const capturedThumbnails = new Map(); // challengeId -> dataURL or null
+    const capturedThumbnails = new Map();
+    let currentRivalBoard = [];
+
+    function openPhotoZoom(idx) {
+      const row = currentRivalBoard[idx];
+      const zoom = document.getElementById(`photo-zoom`);
+      if (!row || !zoom) return;
+      document.getElementById(`photo-zoom-frame`).innerHTML = row.imgHtml;
+      document.getElementById(`photo-zoom-caption`).innerHTML =
+        `#${idx + 1} ${row.name} · ${row.sub} · ${row.score} pts`;
+      zoom.hidden = false;
+    }
+    function closePhotoZoom() {
+      const zoom = document.getElementById(`photo-zoom`);
+      if (zoom) zoom.hidden = true;
+    }
+    document.addEventListener(`keydown`, (e) => { if (e.key === `Escape`) closePhotoZoom(); }); // challengeId -> dataURL or null
     let manualTargetChallengeId = null;
 
     // Geometry cache for dynamic pan boundaries
@@ -3129,8 +3174,9 @@
           }))
         ].sort((a, b) => b.score - a.score);
 
+        currentRivalBoard = board;
         rivalsEl.innerHTML = `<div class="rivals-photo-grid">` + board.map((row, idx) => `
-          <article class="rival-photo-card ${row.isPlayer ? `is-player` : ``}">
+          <article class="rival-photo-card ${row.isPlayer ? `is-player` : ``}" onclick="openPhotoZoom(${idx})" title="Toca per ampliar">
             <div class="rival-photo-frame">${row.imgHtml}</div>
             <div class="rival-photo-meta">
               <div class="rival-photo-head">
