@@ -458,6 +458,36 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: var(--space-sm);
     }
+    .howto-panel {
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .howto-title {
+      margin: 0;
+      font-size: var(--subhead-size);
+    }
+    .howto-steps {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: var(--body-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+    .howto-note {
+      margin: 0;
+      font-size: var(--label-size);
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
     .home-challenges-strip {
       background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
       border: var(--hairline);
@@ -1204,6 +1234,56 @@
       color: var(--on-primary-container);
       font-weight: 600;
     }
+    .rivals-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .rival-photo-card {
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .rival-photo-card.is-player {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .rival-photo-frame {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--pure-black);
+    }
+    .rival-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rival-photo-meta {
+      padding: var(--space-xs) var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 0.85rem;
+    }
+    .rival-photo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-weight: 600;
+    }
+    .rival-photo-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .rival-photo-card.is-player .rival-photo-sub {
+      color: var(--on-primary-container);
+    }
 
     .eval-actions {
       display: grid;
@@ -1375,6 +1455,18 @@
               <div class="data-label" id="preload-status-text">Comprovant les 8 fotografies locals…</div>
             </div>
           </div>
+
+          <section class="howto-panel" id="howto-panel" aria-label="Instruccions de com es juga">
+            <h2 class="title howto-title">Com es juga</h2>
+            <ol class="howto-steps">
+              <li><strong>Tria un repte.</strong> Prem <strong>Jugar</strong> o toca un dels 8 llocs de Calella de sota.</li>
+              <li><strong>Enquadra.</strong> Arrossega la foto amb el dit, situa el motiu prop d'una intersecció de la regla dels terços, gira entre vertical i horitzontal i tria l'òptica: 24, 50 o 85 mm.</li>
+              <li><strong>Exposa.</strong> Toca obturació, diafragma o ISO i mou el dial fins que l'EV quedi prop de 0. Vigila: obturació massa lenta trepida i ISO massa alt fa soroll.</li>
+              <li><strong>Dispara</strong> amb el botó rodó. El jurat puntua composició (30), enquadrament i òptica (25), exposició (25) i nitidesa (20): 100 punts i fins a 4 estrelles per repte.</li>
+              <li><strong>Compara i millora.</strong> Veuràs la teva foto i les de la Marta, l'Oriol i la Laia del mateix lloc, cadascuna amb el seu enquadrament. Repeteix el repte si vols pujar la nota i completa els 8 per al resum de la lliga.</li>
+            </ol>
+            <p class="howto-note">El progrés es guarda en aquest navegador: pots tancar i continuar la lliga més tard.</p>
+          </section>
 
           <div class="home-challenges-strip">
             <div class="challenges-strip-head">
@@ -1591,7 +1683,7 @@
         </div>
 
         <div class="panel">
-          <div class="data-label">Comparativa amb rivals</div>
+          <div class="data-label">Comparativa amb rivals · mateix lloc, quatre fotos</div>
           <div class="rivals-list" id="eval-rivals-list"></div>
         </div>
 
@@ -1805,9 +1897,9 @@
     ];
 
     const RIVALS = [
-      { id: `marta`, name: `Marta V.`, specialty: `Arquitectura 24mm` },
-      { id: `oriol`, name: `Oriol C.`, specialty: `Llum litoral` },
-      { id: `laia`, name: `Laia R.`, specialty: `Detall 85mm` }
+      { id: `marta`, name: `Marta V.`, specialty: `Arquitectura 24mm`, photoLabel: `24mm · pla ample`, scale: 1.05, offsetX: -8, offsetY: -4, filter: `brightness(1.02) saturate(0.95)` },
+      { id: `oriol`, name: `Oriol C.`, specialty: `Llum litoral`, photoLabel: `50mm · llum càlida`, scale: 1.35, offsetX: 10, offsetY: 6, filter: `brightness(1.12) saturate(1.25) sepia(0.28)` },
+      { id: `laia`, name: `Laia R.`, specialty: `Detall 85mm`, photoLabel: `85mm · detall`, scale: 1.95, offsetX: 0, offsetY: 0, filter: `brightness(0.96) contrast(1.12) saturate(1.05)` }
     ];
 
     const SHUTTER_STOPS = [
@@ -2915,20 +3007,43 @@
       const feedbackEl = document.getElementById(`eval-feedback-text`);
       if (feedbackEl) feedbackEl.textContent = result.feedback;
 
-      // Rivals comparison for this challenge
+      // Rivals comparison for this challenge: same place, four different photos.
+      // Each rival reframes the same scene their own way (wide / warm / detail),
+      // so the league scores can be understood by looking at the photos.
       const rivalsEl = document.getElementById(`eval-rivals-list`);
       if (rivalsEl) {
+        const sceneSrc = loadedChallengeImages.get(ch.id)?.src || ``;
+        const subjectX = Math.round(ch.subject.x * 100);
+        const subjectY = Math.round(ch.subject.y * 100);
         const board = [
-          { name: `Tu (Foto-Film Lite)`, score: result.score, isPlayer: true },
-          ...RIVALS.map((r) => ({ name: `${r.name} · ${r.specialty}`, score: ch.rivalScores[r.id], isPlayer: false }))
+          {
+            name: `Tu`,
+            sub: `${result.focal}mm · la teva foto`,
+            score: result.score,
+            isPlayer: true,
+            imgHtml: `<img src="${capturedUrl || sceneSrc}" alt="La teva foto de ${ch.title}">`
+          },
+          ...RIVALS.map((r) => ({
+            name: r.name,
+            sub: r.photoLabel,
+            score: ch.rivalScores[r.id],
+            isPlayer: false,
+            imgHtml: `<img src="${sceneSrc}" alt="Foto de ${r.name} de ${ch.title}" style="object-position: ${Math.max(0, Math.min(100, subjectX + r.offsetX))}% ${Math.max(0, Math.min(100, subjectY + r.offsetY))}%; transform: scale(${r.scale}); filter: ${r.filter};">`
+          }))
         ].sort((a, b) => b.score - a.score);
 
-        rivalsEl.innerHTML = board.map((row, idx) => `
-          <div class="rival-row ${row.isPlayer ? `is-player` : ``}">
-            <span>#${idx + 1} ${row.name}</span>
-            <span class="mono-num">${row.score} pts</span>
-          </div>
-        `).join(``);
+        rivalsEl.innerHTML = `<div class="rivals-photo-grid">` + board.map((row, idx) => `
+          <article class="rival-photo-card ${row.isPlayer ? `is-player` : ``}">
+            <div class="rival-photo-frame">${row.imgHtml}</div>
+            <div class="rival-photo-meta">
+              <div class="rival-photo-head">
+                <span>#${idx + 1} ${row.name}</span>
+                <span class="mono-num">${row.score} pts</span>
+              </div>
+              <span class="rival-photo-sub">${row.sub}</span>
+            </div>
+          </article>
+        `).join(``) + `</div>`;
       }
 
       const nextBtn = document.getElementById(`btn-next-challenge`);
