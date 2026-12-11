@@ -1483,8 +1483,8 @@
 
         <div class="home-content">
           <header class="home-topbar">
-            <!-- Versió Lite v1.3 (2026-12-11, després de 5 canvis). Regla de Marçal: pujar la versió a cada 5 canvis que fem. -->
-            <span class="lite-badge">VERSIÓ LITE · v1.3</span>
+            <!-- Versió Lite v1.4 (2026-12-11, després de 5 canvis més). Regla de Marçal: pujar la versió a cada 5 canvis que fem. -->
+            <span class="lite-badge">VERSIÓ LITE · v1.4</span>
             <button type="button" class="theme-toggle-btn" id="theme-toggle-home" onclick="toggleTheme()" aria-label="Canviar entre mode clar i mode fosc">
               <span id="theme-icon-home" aria-hidden="true"></span>
               <span id="theme-label-home">Mode Clar</span>
@@ -1542,7 +1542,7 @@
               <li><strong>Enquadra.</strong> Arrossega la foto amb el dit, situa el motiu prop d'una intersecció de la regla dels terços, gira entre vertical i horitzontal i mou el <strong>dial d'objectiu, de 24 a 400 mm</strong>: 24 per a plans amples, 400 per acostar-te molt al detall.</li>
               <li><strong>Exposa.</strong> Toca obturació, diafragma o ISO i mou el dial fins que l'EV quedi prop de 0. Vigila: obturació massa lenta trepida i ISO massa alt fa soroll.</li>
               <li><strong>Dispara</strong> amb el botó rodó. El jurat puntua composició (30), enquadrament i òptica (25), exposició (25) i nitidesa (20): 100 punts i fins a 4 estrelles per repte. <strong>Compte:</strong> si gairebé no toques res i la foto s'assembla a l'original de partida, puntua poc; mou l'enquadrament, canvia d'òptica o gira-la per fer-la teva.</li>
-              <li><strong>Compara i millora.</strong> Veuràs la teva foto i les de la Marta, l'Oriol i la Laia del mateix lloc, cadascuna amb el seu enquadrament. <strong>Els altres jugadors, tot i tenir nom propi, són virtuals</strong>: són rivals creats per al joc, no persones reals ni socis de Foto-Film Calella. Repeteix el repte si vols pujar la nota i completa els 8 per al resum de la lliga.</li>
+              <li><strong>Compara i millora.</strong> Veuràs la teva foto i les de la Marta, l'Oriol i la Laia del mateix lloc, cadascuna amb el seu enquadrament i amb <strong>òptiques diferents a cada entrega</strong> (de 24 a 200 mm, van rotant). <strong>Els altres jugadors, tot i tenir nom propi, són virtuals</strong>: són rivals creats per al joc, no persones reals ni socis de Foto-Film Calella. Repeteix el repte si vols pujar la nota i completa els 8 per al resum de la lliga.</li>
               <li><strong>Torna a l'inici quan vulguis.</strong> Un cop començada la lliga, prem la <strong>casa «Inici»</strong> de dalt del visor per sortir del repte sense perdre el progrés. Des de l'inici, amb <strong>Resum lliga</strong>, pots veure els punts i la classificació, el <strong>full de contactes amb les fotos que has entregat</strong> de cada repte, o <strong>reiniciar la lliga</strong> des del resum (cal prémer el botó dos cops; s'esborren els resultats).</li>
             </ol>
             <p class="howto-note">El progrés es guarda en aquest navegador: pots tancar i continuar la lliga més tard.</p>
@@ -1985,10 +1985,24 @@
     ];
 
     const RIVALS = [
-      { id: `marta`, name: `Marta V.`, specialty: `Arquitectura 24mm`, photoLabel: `24mm · pla ample`, scale: 1.05, offsetX: -8, offsetY: -4, filter: `brightness(1.02) saturate(0.95)` },
-      { id: `oriol`, name: `Oriol C.`, specialty: `Llum litoral`, photoLabel: `50mm · llum càlida`, scale: 1.35, offsetX: 10, offsetY: 6, filter: `brightness(1.12) saturate(1.25) sepia(0.28)` },
-      { id: `laia`, name: `Laia R.`, specialty: `Detall 85mm`, photoLabel: `85mm · detall`, scale: 1.95, offsetX: 0, offsetY: 0, filter: `brightness(0.96) contrast(1.12) saturate(1.05)` }
+      { id: `marta`, name: `Marta V.`, specialty: `Arquitectura` },
+      { id: `oriol`, name: `Oriol C.`, specialty: `Llum litoral` },
+      { id: `laia`, name: `Laia R.`, specialty: `Detall` }
     ];
+
+    // Rival optics rotate every challenge (entrega): no rival keeps the same
+    // focal twice in a row, and the three are always different from each other.
+    const RIVAL_OPTICS = [
+      { label: `24mm · pla ample`, scale: 1.0, offsetX: -8, offsetY: -4, filter: `brightness(1.02) saturate(0.95)` },
+      { label: `35mm · carrer`, scale: 1.15, offsetX: 6, offsetY: -2, filter: `brightness(1.05) saturate(1.1)` },
+      { label: `50mm · llum càlida`, scale: 1.35, offsetX: 10, offsetY: 6, filter: `brightness(1.12) saturate(1.25) sepia(0.28)` },
+      { label: `85mm · detall`, scale: 1.8, offsetX: 0, offsetY: 0, filter: `brightness(0.96) contrast(1.12) saturate(1.05)` },
+      { label: `135mm · tele curt`, scale: 2.4, offsetX: -4, offsetY: 2, filter: `brightness(1.0) contrast(1.08) saturate(0.9)` },
+      { label: `200mm · tele`, scale: 3.0, offsetX: 3, offsetY: -3, filter: `brightness(0.98) contrast(1.15) saturate(0.85)` }
+    ];
+    function rivalOptic(challengeIdx, rivalIdx) {
+      return RIVAL_OPTICS[(challengeIdx + rivalIdx * 2) % RIVAL_OPTICS.length];
+    }
 
     const SHUTTER_STOPS = [
       { label: `1/4000`, sec: 1 / 4000 },
@@ -3162,13 +3176,16 @@
             isPlayer: true,
             imgHtml: `<img src="${capturedUrl || sceneSrc}" alt="La teva foto de ${ch.title}">`
           },
-          ...RIVALS.map((r) => ({
-            name: r.name,
-            sub: r.photoLabel,
-            score: ch.rivalScores[r.id],
-            isPlayer: false,
-            imgHtml: `<img src="${sceneSrc}" alt="Foto de ${r.name} de ${ch.title}" style="object-position: ${Math.max(0, Math.min(100, subjectX + r.offsetX))}% ${Math.max(0, Math.min(100, subjectY + r.offsetY))}%; transform: scale(${r.scale}); filter: ${r.filter};">`
-          }))
+          ...RIVALS.map((r, ri) => {
+            const optic = rivalOptic(ch.id - 1, ri);
+            return {
+              name: r.name,
+              sub: optic.label,
+              score: ch.rivalScores[r.id],
+              isPlayer: false,
+              imgHtml: `<img src="${sceneSrc}" alt="Foto de ${r.name} de ${ch.title}" style="object-position: ${Math.max(0, Math.min(100, subjectX + optic.offsetX))}% ${Math.max(0, Math.min(100, subjectY + optic.offsetY))}%; transform: scale(${optic.scale}); filter: ${optic.filter};">`
+            };
+          })
         ].sort((a, b) => b.score - a.score);
 
         currentRivalBoard = board;
