@@ -1374,6 +1374,15 @@
       font-family: var(--font-label);
       font-size: var(--label-size);
     }
+    .contact-card.is-done {
+      border: 2px solid #2e9e5b;
+      background: color-mix(in srgb, #2e9e5b 16%, var(--surface-container));
+    }
+    .contact-card.is-done .contact-title { color: #2e9e5b; }
+    .contact-card.is-pending {
+      border: 1px dashed var(--on-surface-variant);
+      opacity: 0.75;
+    }
     .contact-meta {
       display: flex;
       justify-content: space-between;
@@ -1432,8 +1441,8 @@
 
         <div class="home-content">
           <header class="home-topbar">
-            <!-- Versió Lite v1.2 (2026-12-11). Regla de Marçal: pujar la versió a cada 5 canvis que fem. -->
-            <span class="lite-badge">VERSIÓ LITE · v1.2</span>
+            <!-- Versió Lite v1.3 (2026-12-11, després de 5 canvis). Regla de Marçal: pujar la versió a cada 5 canvis que fem. -->
+            <span class="lite-badge">VERSIÓ LITE · v1.3</span>
             <button type="button" class="theme-toggle-btn" id="theme-toggle-home" onclick="toggleTheme()" aria-label="Canviar entre mode clar i mode fosc">
               <span id="theme-icon-home" aria-hidden="true"></span>
               <span id="theme-label-home">Mode Clar</span>
@@ -3173,9 +3182,9 @@
             : res
               ? `<div class="contact-thumb-empty">${res.focal}mm · ${res.orientation}</div>`
               : `<div class="contact-thumb-empty">Pendent</div>`;
-          const scoreLabel = res ? `${res.score} pts` : `Sense foto`;
+          const scoreLabel = res ? `✓ Fet · ${res.score} pts` : `Pendent`;
           const starLabel = res ? `★`.repeat(res.stars) : `—`;
-          return `<button type="button" class="contact-card" onclick="openChallenge(${idx})">
+          return `<button type="button" class="contact-card ${res ? `is-done` : `is-pending`}" onclick="openChallenge(${idx})">
             ${mediaHtml}
             <div class="contact-title">${idx + 1}. ${ch.shortName}</div>
             <div class="contact-meta">
