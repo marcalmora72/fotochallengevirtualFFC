@@ -2070,6 +2070,38 @@
     const loadedChallengeImages = new Map(); // challengeId -> { src, width, height, isRealFile }
     const capturedThumbnails = new Map();
     let currentRivalBoard = [];
+    const THUMBS_KEY = `fotochallengevirtualFFC.thumbs.v1`;
+    function persistThumbnails() {
+      try {
+        const obj = {};
+        capturedThumbnails.forEach((v, k) => { if (v && v.startsWith(`data:image/jpeg`)) obj[k] = v; });
+        localStorage.setItem(THUMBS_KEY, JSON.stringify(obj));
+      } catch (_err) { /* storage full/unavailable: photos still show this session */ }
+    }
+    function restoreThumbnails() {
+      try {
+        const obj = JSON.parse(localStorage.getItem(THUMBS_KEY) || `{}`);
+        Object.entries(obj).forEach(([k, v]) => {
+          if (typeof v === `string` && v.startsWith(`data:image/`)) capturedThumbnails.set(Number(k), v);
+        });
+      } catch (_err) { /* ignore */ }
+    }
+    function saveThumbnail(chId, dataUrl) {
+      if (!dataUrl) return;
+      capturedThumbnails.set(chId, dataUrl);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const c = document.createElement(`canvas`);
+          const w = 240, h = Math.round(240 * img.naturalHeight / img.naturalWidth) || 360;
+          c.width = w; c.height = h;
+          c.getContext(`2d`).drawImage(img, 0, 0, w, h);
+          capturedThumbnails.set(chId, c.toDataURL(`image/jpeg`, 0.72));
+          persistThumbnails();
+        } catch (_err) { /* keep full-size in memory */ }
+      };
+      img.src = dataUrl;
+    }
 
     function openPhotoZoom(idx) {
       const row = currentRivalBoard[idx];
@@ -3131,9 +3163,7 @@
       if (!ch) return;
 
       const capturedUrl = renderCapturedDataUrl(ch);
-      if (capturedUrl) {
-        capturedThumbnails.set(ch.id, capturedUrl);
-      }
+      if (capturedUrl) saveThumbnail(ch.id, capturedUrl);
 
       const result = evaluateShot(ch);
       state.results[ch.id] = result;
@@ -3332,10 +3362,11 @@
         contactGrid.innerHTML = CHALLENGES.map((ch, idx) => {
           const res = state.results[ch.id];
           const thumb = capturedThumbnails.get(ch.id);
+          const sceneSrc = loadedChallengeImages.get(ch.id)?.src || ``;
           const mediaHtml = thumb
-            ? `<img class="contact-thumb" src="${thumb}" alt="${ch.title}">`
-            : res
-              ? `<div class="contact-thumb-empty">${res.focal}mm · ${res.orientation}</div>`
+            ? `<img class="contact-thumb" src="${thumb}" alt="La teva foto de ${ch.title}">`
+            : res && sceneSrc
+              ? `<img class="contact-thumb" src="${sceneSrc}" alt="Foto de ${ch.title}" style="object-position:${Math.round(ch.subject.x*100)}% ${Math.round(ch.subject.y*100)}%">`
               : `<div class="contact-thumb-empty">Pendent</div>`;
           const scoreLabel = res ? `✓ Fet · ${res.score} pts` : `Pendent`;
           const starLabel = res ? `★`.repeat(res.stars) : `—`;
@@ -3374,6 +3405,7 @@
       state.results = {};
       state.currentIdx = 0;
       capturedThumbnails.clear();
+      try { localStorage.removeItem(THUMBS_KEY); } catch (_err) {}
       persistAppState();
       renderSummaryScreen();
       renderHomeUI();
@@ -3536,6 +3568,7 @@
 
     async function bootstrapApp() {
       await restoreAppState();
+      restoreThumbnails();
       applyTheme(state.theme);
       renderHomeUI();
       initInteractions();
