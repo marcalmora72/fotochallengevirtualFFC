@@ -459,6 +459,12 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: var(--space-sm);
     }
+    .home-score {
+      margin-top: 4px;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--warning, #e8a33d);
+    }
     .howto-panel {
       background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
       backdrop-filter: blur(8px);
@@ -1443,6 +1449,7 @@
               <div>
                 <h1 class="title home-title">Foto-Film Calella 3D</h1>
                 <div class="home-subtitle">Lliga de 8 reptes fotogràfics</div>
+                <div class="home-score mono-num" id="home-total-score">0 / 800 punts</div>
               </div>
             </div>
 
@@ -2395,7 +2402,7 @@
 
       const totalScoreEl = document.getElementById(`home-total-score`);
       if (totalScoreEl) {
-        totalScoreEl.textContent = `${totalPts} pts`;
+        totalScoreEl.textContent = `${totalPts} / 800 punts`;
       }
 
       const chipsEl = document.getElementById(`home-challenges-chips`);
