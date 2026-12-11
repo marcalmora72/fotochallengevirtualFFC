@@ -1,0 +1,3176 @@
+<!DOCTYPE html>
+<html lang="ca" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="aurora">
+  <title>Foto-Film Calella 3D — Versió Lite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Aurora Dark Tokens */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+
+      --font-headline: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Geist Mono', ui-monospace, monospace;
+
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --amber-tint: color-mix(in srgb, var(--warning) 15%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* Viewfinder & HUD tokens */
+      --viewfinder-matte: rgba(0, 0, 0, 0.90);
+      --hud-ink: #edf3f5;
+      --hud-ink-muted: #94a8b0;
+      --hud-surface: rgba(17, 26, 30, 0.86);
+      --hud-surface-strong: rgba(21, 32, 36, 0.94);
+      --hud-border: rgba(99, 199, 214, 0.25);
+      --grid-line: rgba(255, 255, 255, 0.42);
+      --grid-dot: rgba(99, 199, 214, 0.92);
+      --home-scrim: linear-gradient(180deg, rgba(12, 18, 20, 0.62) 0%, rgba(12, 18, 20, 0.86) 55%, rgba(12, 18, 20, 0.96) 100%);
+      --shutter-ring: #edf3f5;
+      --shutter-core: #63c7d6;
+      --pure-black: #000000;
+      --pure-white: #ffffff;
+
+      /* Type scale */
+      --display-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.85rem);
+      --headline-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+      --subhead-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem);
+      --body-size: clamp(0.875rem, 0.85rem + 0.15vw, 0.9375rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --background: #f3f7f8;
+      --surface-container-low: #ffffff;
+      --surface-container: #e8eff1;
+      --surface-container-high: #dce6e9;
+
+      --on-surface: #0f1c20;
+      --on-surface-variant: #485e66;
+
+      --outline: #7b949e;
+      --outline-variant: #cfdde2;
+
+      --primary: #0e6f80;
+      --on-primary: #ffffff;
+      --primary-container: #d8eef2;
+      --on-primary-container: #083e48;
+      --secondary: #4c646e;
+      --tertiary: #1f7a4c;
+      --error: #c73737;
+      --on-error: #ffffff;
+
+      --data-1: #0e6f80;
+      --data-2: #1f7a4c;
+      --data-3: #b07414;
+      --data-4: #c45235;
+      --data-context: #96aab2;
+
+      --positive: #1f7a4c;
+      --warning: #b07414;
+      --focus: #0e6f80;
+
+      --panel-gradient: linear-gradient(180deg, #ffffff 0%, #f3f7f8 100%);
+      --home-scrim: linear-gradient(180deg, rgba(243, 247, 248, 0.55) 0%, rgba(243, 247, 248, 0.86) 52%, rgba(243, 247, 248, 0.97) 100%);
+      --shutter-core: #0e6f80;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Mobile 9:16 Viewport Shell */
+    .viewport-host {
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--background);
+      padding: var(--space-sm);
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 432px;
+      height: min(92dvh, 860px);
+      aspect-ratio: 9 / 16;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px color-mix(in srgb, var(--pure-black) 32%, transparent);
+    }
+
+    @media (max-width: 640px) {
+      .viewport-host {
+        padding: 0;
+      }
+      .app-shell {
+        max-width: 100%;
+        height: 100dvh;
+        aspect-ratio: auto;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    /* Screen switching */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: var(--background);
+    }
+    .screen.is-active {
+      display: flex;
+      animation: screenFadeIn var(--dur-short) var(--ease-out);
+    }
+    @keyframes screenFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography helpers */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+    }
+
+    /* ================================================================
+       SCREEN 1: HOME
+       ================================================================ */
+    #screen-home {
+      justify-content: space-between;
+    }
+    .home-bg-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .home-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .home-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: var(--home-scrim);
+    }
+    .home-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+      padding: var(--space-md);
+      gap: var(--space-md);
+    }
+    .home-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .lite-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline-strong);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .home-hero {
+      background: color-mix(in srgb, var(--surface-container-low) 90%, transparent);
+      backdrop-filter: blur(8px);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .brand-logo-wrap {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .home-title {
+      font-size: var(--display-size);
+    }
+    .home-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-top: var(--space-xs);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .home-desc {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.5;
+    }
+    .home-desc-note {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      line-height: 1.45;
+      padding-left: var(--space-sm);
+      border-left: 2px solid var(--primary);
+    }
+    .home-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .btn-jugar {
+      min-height: 52px;
+      font-size: var(--subhead-size);
+      width: 100%;
+    }
+    .home-secondary-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .home-challenges-strip {
+      background: color-mix(in srgb, var(--surface-container-low) 92%, transparent);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .challenges-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .challenges-chips {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .challenge-chip {
+      min-height: 44px;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .challenge-chip:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .challenge-chip.is-done {
+      background: var(--sage-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .challenge-chip-sub {
+      font-size: 0.65rem;
+      color: var(--on-surface-variant);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ================================================================
+       SCREEN 2: CAMERA VIEWFINDER & HUD
+       ================================================================ */
+    #screen-camera {
+      background: var(--pure-black);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    /* Stage holds the photograph */
+    .camera-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--pure-black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-layer {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      will-change: transform;
+      pointer-events: none;
+    }
+    .photo-layer img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Clean mode when HUD is hidden: pure original photo, zero framing/bokeh/vignette/labels */
+    #screen-camera.hud-hidden .visor-layer,
+    #screen-camera.hud-hidden .hud-top,
+    #screen-camera.hud-hidden .hud-bottom,
+    #screen-camera.hud-hidden .pan-help-row {
+      display: none !important;
+    }
+    #screen-camera.hud-hidden .photo-layer {
+      position: static;
+      transform: none !important;
+      width: 100% !important;
+      height: 100% !important;
+      filter: none !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #screen-camera.hud-hidden .photo-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: none !important;
+    }
+
+    /* Discrete single-tap button to restore HUD when hidden */
+    .hud-restore-btn {
+      display: none;
+      position: absolute;
+      top: var(--space-sm);
+      right: var(--space-sm);
+      z-index: 40;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--hud-surface);
+      border: var(--hairline-strong);
+      color: var(--hud-ink);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+      opacity: 0.72;
+    }
+    #screen-camera.hud-hidden .hud-restore-btn {
+      display: inline-flex;
+    }
+
+    /* Visor Matte (90% black surround) + Framing Box */
+    .visor-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      padding-top: 60px;
+      padding-bottom: 215px;
+    }
+    .viewfinder-box {
+      position: relative;
+      box-shadow: 0 0 0 9999px var(--viewfinder-matte);
+      border: 1px solid color-mix(in srgb, var(--pure-white) 55%, transparent);
+      transition: width var(--dur-short) var(--ease-out), height var(--dur-short) var(--ease-out);
+      pointer-events: none;
+    }
+
+    /* Subtle L-corner ticks inspired by visor_fotografic_calella_fp.png */
+    .vf-corner {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--primary);
+      border-style: solid;
+      border-width: 0;
+    }
+    .vf-corner.tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+    .vf-corner.tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+    .vf-corner.bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+    .vf-corner.br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+    /* Rule of thirds grid */
+    .thirds-grid {
+      position: absolute;
+      inset: 0;
+      display: none;
+      pointer-events: none;
+    }
+    .thirds-grid.is-visible {
+      display: block;
+    }
+    .thirds-line-v1, .thirds-line-v2 {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--grid-line);
+    }
+    .thirds-line-v1 { left: 33.3333%; }
+    .thirds-line-v2 { left: 66.6667%; }
+    .thirds-line-h1, .thirds-line-h2 {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--grid-line);
+    }
+    .thirds-line-h1 { top: 33.3333%; }
+    .thirds-line-h2 { top: 66.6667%; }
+    .thirds-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: var(--rounded-full);
+      background: var(--grid-dot);
+      transform: translate(-50%, -50%);
+    }
+    .thirds-dot.d1 { left: 33.3333%; top: 33.3333%; }
+    .thirds-dot.d2 { left: 66.6667%; top: 33.3333%; }
+    .thirds-dot.d3 { left: 33.3333%; top: 66.6667%; }
+    .thirds-dot.d4 { left: 66.6667%; top: 66.6667%; }
+
+    /* Subtle orientation/focal label inside visor border corner */
+    .vf-meta-tag {
+      position: absolute;
+      top: -22px;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--hud-ink-muted);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    /* Top HUD Bar */
+    .hud-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 25;
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      pointer-events: auto;
+    }
+    .hud-challenge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      max-width: 175px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--hud-surface);
+      border: 1px solid var(--hud-border);
+      color: var(--hud-ink);
+      cursor: pointer;
+      text-align: left;
+    }
+    .hud-challenge-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .hud-challenge-num {
+      font-family: var(--font-label);
+      font-size: 0.65rem;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .hud-challenge-name {
+      font-family: var(--font-headline);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.2;
+    }
+    .hud-top-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .hud-icon-btn {
+      min-width: 40px;
+      min-height: 44px;
+      padding: 0 var(--space-xs);
+      border-radius: var(--rounded);
+      background: var(--hud-surface);
+      border: 1px solid var(--hud-border);
+      color: var(--hud-ink);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-family: var(--font-label);
+      font-size: 0.6rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .hud-icon-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Helper prompt right above bottom deck */
+    .pan-help-row {
+      position: absolute;
+      left: var(--space-sm);
+      right: var(--space-sm);
+      bottom: 184px;
+      z-index: 22;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      padding: 0 var(--space-xs);
+    }
+    .pan-help-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--hud-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .ev-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--hud-surface);
+      border: 1px solid var(--hud-border);
+      color: var(--hud-ink);
+    }
+    .ev-badge.is-good { color: var(--tertiary); border-color: var(--tertiary); }
+    .ev-badge.is-warn { color: var(--warning); border-color: var(--warning); }
+    .ev-badge.is-bad { color: var(--error); border-color: var(--error); }
+
+    /* Bottom HUD Deck */
+    .hud-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      background: linear-gradient(180deg, transparent 0%, var(--hud-surface-strong) 20%);
+      pointer-events: auto;
+    }
+
+    /* Tactile Dial Section */
+    .dial-panel {
+      background: var(--hud-surface);
+      border: 1px solid var(--hud-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .dial-param-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .dial-param-btn {
+      min-height: 38px;
+      padding: 2px var(--space-xs);
+      border-radius: var(--rounded);
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--hud-ink-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .dial-param-btn.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .dial-param-label {
+      font-family: var(--font-label);
+      font-size: 0.625rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .dial-param-val {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .tactile-dial-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dial-step-btn {
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      border: var(--hairline);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 1rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .tactile-dial-track {
+      position: relative;
+      flex: 1;
+      height: 36px;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      overflow: hidden;
+      cursor: ew-resize;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dial-ticks {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -32px;
+      right: -32px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 0 var(--space-xs);
+      pointer-events: none;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .dial-tick {
+      width: 2px;
+      height: 10px;
+      background: var(--outline);
+      border-radius: 1px;
+    }
+    .dial-tick.is-major {
+      height: 16px;
+      background: var(--on-surface-variant);
+    }
+    .dial-needle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: var(--primary);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .dial-readout-pill {
+      position: relative;
+      z-index: 2;
+      padding: 1px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      pointer-events: none;
+    }
+
+    /* Lens + Capture Row */
+    .controls-bottom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .lens-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--hud-surface);
+      border: 1px solid var(--hud-border);
+      border-radius: var(--rounded);
+      padding: 3px;
+    }
+    .lens-btn {
+      min-height: 38px;
+      padding: 0 var(--space-sm);
+      border-radius: calc(var(--rounded) - 2px);
+      border: 0;
+      background: transparent;
+      color: var(--hud-ink-muted);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lens-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .shutter-btn {
+      width: 62px;
+      height: 62px;
+      border-radius: var(--rounded-full);
+      border: 3px solid var(--shutter-ring);
+      background: transparent;
+      padding: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .shutter-btn:active {
+      transform: scale(0.92);
+    }
+    .shutter-core {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--shutter-core);
+      display: block;
+    }
+
+    .right-hud-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .rotate-cam-btn {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--hud-surface);
+      border: 1px solid var(--hud-border);
+      color: var(--hud-ink);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      cursor: pointer;
+    }
+    .rotate-cam-btn.is-horizontal {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    /* Drawer / Challenge Picker Modal inside Camera */
+    .challenge-drawer {
+      position: absolute;
+      inset: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--background) 96%, transparent);
+      display: none;
+      flex-direction: column;
+      padding: var(--space-md);
+      gap: var(--space-md);
+      overflow-y: auto;
+    }
+    .challenge-drawer.is-open {
+      display: flex;
+    }
+    .drawer-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      min-height: 52px;
+    }
+    .drawer-item.is-current {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* ================================================================
+       SCREEN 3: EVALUATION
+       ================================================================ */
+    #screen-eval, #screen-summary {
+      padding: var(--space-md);
+      gap: var(--space-md);
+    }
+    .screen-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .eval-photo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 180px;
+    }
+    .eval-photo-preview {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: calc(var(--rounded) - 2px);
+      display: block;
+      object-fit: contain;
+    }
+    .eval-exif-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      justify-content: center;
+    }
+    .exif-chip {
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .score-hero-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .score-big {
+      font-family: var(--font-headline);
+      font-size: 2.25rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      color: var(--primary);
+    }
+    .stars-row {
+      display: flex;
+      gap: 4px;
+      font-size: 1.25rem;
+      color: var(--warning);
+    }
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .breakdown-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .breakdown-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+    }
+    .bar-track {
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-fill.is-high { background: var(--tertiary); }
+    .bar-fill.is-mid { background: var(--warning); }
+    .bar-fill.is-low { background: var(--error); }
+    .tip-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Rivals table */
+    .rivals-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .rival-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: var(--hairline);
+      font-size: 0.85rem;
+    }
+    .rival-row.is-player {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .eval-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .eval-actions .btn-full {
+      grid-column: 1 / -1;
+    }
+
+    /* ================================================================
+       SCREEN 4: FINAL LEAGUE SUMMARY
+       ================================================================ */
+    .summary-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .kpi-val {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .contact-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+    }
+    .contact-thumb {
+      width: 100%;
+      height: 92px;
+      border-radius: calc(var(--rounded) - 2px);
+      background: var(--background);
+      object-fit: cover;
+      display: block;
+    }
+    .contact-thumb-empty {
+      width: 100%;
+      height: 92px;
+      border-radius: calc(var(--rounded) - 2px);
+      background: var(--background);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .contact-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+    }
+    .contact-title {
+      font-family: var(--font-headline);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .manual-upload-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-host">
+    <main class="app-shell" id="app-shell">
+
+      <!-- ============================================================
+           SCREEN 1: HOME
+           ============================================================ -->
+      <section class="screen is-active" id="screen-home" aria-label="Pantalla d'inici">
+        <div class="home-bg-layer" aria-hidden="true">
+          <img class="home-bg-img" id="home-bg-img" alt="">
+          <div class="home-bg-scrim"></div>
+        </div>
+
+        <div class="home-content">
+          <header class="home-topbar">
+            <span class="lite-badge">VERSIÓ LITE · 9:16</span>
+            <button type="button" class="theme-toggle-btn" id="theme-toggle-home" onclick="toggleTheme()" aria-label="Canviar entre mode clar i mode fosc">
+              <span id="theme-icon-home" aria-hidden="true"></span>
+              <span id="theme-label-home">Mode Clar</span>
+            </button>
+          </header>
+
+          <div class="home-hero">
+            <div class="brand-lockup">
+              <div class="brand-logo-wrap">
+                <img class="brand-logo-img" id="brand-logo-img" alt="Logo Foto-Film Calella">
+              </div>
+              <div>
+                <h1 class="title home-title">Foto-Film Calella 3D</h1>
+                <div class="home-subtitle">Lliga de 8 reptes fotogràfics</div>
+              </div>
+            </div>
+
+            <p class="home-desc">
+              Aquesta és una <strong>versió Lite</strong> (molt reduïda) del joc gratuït <strong>fesfotosacalella</strong> pensada per practicar l'enquadrament, les òptiques i l'exposició manual des del mòbil.
+            </p>
+            <p class="home-desc-note">
+              Al joc complet, disponible al web de l'entitat Foto-Film Calella, es pot passejar lliurement en 3D per tota la ciutat.
+            </p>
+
+            <div class="home-actions">
+              <button type="button" class="btn btn-primary btn-jugar" id="btn-play-main" onclick="startOrResumeGame()">
+                Jugar
+              </button>
+              <div class="home-secondary-row">
+                <button type="button" class="btn btn-sm" onclick="triggerManualUpload()">
+                  Carregar fotos locals
+                </button>
+                <button type="button" class="btn btn-sm" id="btn-view-league-home" onclick="openSummaryScreen()">
+                  Resum lliga (0/8)
+                </button>
+              </div>
+              <div class="data-label" id="preload-status-text">Comprovant les 8 fotografies locals…</div>
+            </div>
+          </div>
+
+          <div class="home-challenges-strip">
+            <div class="challenges-strip-head">
+              <span class="data-label">8 Reptes de Calella</span>
+              <span class="data-label mono-num" id="home-total-score">0 pts</span>
+            </div>
+            <div class="challenges-chips" id="home-challenges-chips"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 2: CAMERA VIEWFINDER & HUD
+           ============================================================ -->
+      <section class="screen" id="screen-camera" aria-label="Visor fotogràfic">
+        <div class="camera-stage" id="camera-stage">
+          <div class="photo-layer" id="photo-layer">
+            <img id="stage-photo" alt="Escena fotogràfica de Calella">
+          </div>
+
+          <!-- 90% black visor matte + active framing box -->
+          <div class="visor-layer" id="visor-layer" aria-hidden="true">
+            <div class="viewfinder-box" id="viewfinder-box">
+              <div class="vf-meta-tag">
+                <span id="vf-orient-tag">VERTICAL 2:3</span>
+                <span id="vf-focal-tag">50mm</span>
+              </div>
+              <span class="vf-corner tl"></span>
+              <span class="vf-corner tr"></span>
+              <span class="vf-corner bl"></span>
+              <span class="vf-corner br"></span>
+              <div class="thirds-grid" id="thirds-grid">
+                <span class="thirds-line-v1"></span>
+                <span class="thirds-line-v2"></span>
+                <span class="thirds-line-h1"></span>
+                <span class="thirds-line-h2"></span>
+                <span class="thirds-dot d1"></span>
+                <span class="thirds-dot d2"></span>
+                <span class="thirds-dot d3"></span>
+                <span class="thirds-dot d4"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Discrete restore HUD button only shown when HUD is hidden -->
+        <button type="button" class="hud-restore-btn" id="btn-restore-hud" onclick="toggleHudVisibility()" aria-label="Mostrar HUD">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span>HUD</span>
+        </button>
+
+        <!-- Top HUD -->
+        <div class="hud-top" id="hud-top">
+          <button type="button" class="hud-challenge-pill" onclick="openChallengeDrawer()" aria-label="Obrir llista de reptes">
+            <span class="hud-challenge-text">
+              <span class="hud-challenge-num" id="hud-challenge-num">REPTE 1/8</span>
+              <span class="hud-challenge-name" id="hud-challenge-name">Església</span>
+            </span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+
+          <div class="hud-top-actions">
+            <button type="button" class="hud-icon-btn" id="btn-grid-toggle" onclick="toggleGrid()" aria-pressed="true" aria-label="Mostrar o amagar regla dels terços">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <line x1="9" y1="3" x2="9" y2="21"/>
+                <line x1="15" y1="3" x2="15" y2="21"/>
+                <line x1="3" y1="9" x2="21" y2="9"/>
+                <line x1="3" y1="15" x2="21" y2="15"/>
+              </svg>
+              <span>Terços</span>
+            </button>
+
+            <button type="button" class="hud-icon-btn" id="btn-theme-cam" onclick="toggleTheme()" aria-label="Canviar mode clar o fosc">
+              <span id="theme-icon-cam" aria-hidden="true"></span>
+              <span id="theme-label-cam">Clar</span>
+            </button>
+
+            <button type="button" class="hud-icon-btn" id="btn-hide-hud" onclick="toggleHudVisibility()" aria-label="Amagar HUD d'un sol toc">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+              <span>Net</span>
+            </button>
+
+            <button type="button" class="hud-icon-btn" onclick="goHome()" aria-label="Tornar a l'inici">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              </svg>
+              <span>Inici</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Helper prompt & live EV readout -->
+        <div class="pan-help-row">
+          <span class="pan-help-text">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="5 9 2 12 5 15"/>
+              <polyline points="9 5 12 2 15 5"/>
+              <polyline points="15 19 12 22 9 19"/>
+              <polyline points="19 9 22 12 19 15"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <line x1="12" y1="2" x2="12" y2="22"/>
+            </svg>
+            Mou la càmera per enquadrar
+          </span>
+          <span class="ev-badge mono-num" id="ev-live-badge">EV 0.0</span>
+        </div>
+
+        <!-- Bottom HUD Controls -->
+        <div class="hud-bottom" id="hud-bottom">
+          <!-- Tactile Dial Panel -->
+          <div class="dial-panel">
+            <div class="dial-param-tabs">
+              <button type="button" class="dial-param-btn is-active" id="tab-shutter" onclick="selectDialParam('shutter')">
+                <span class="dial-param-label">Obturació</span>
+                <span class="dial-param-val" id="val-shutter">1/250</span>
+              </button>
+              <button type="button" class="dial-param-btn" id="tab-aperture" onclick="selectDialParam('aperture')">
+                <span class="dial-param-label">Diafragma</span>
+                <span class="dial-param-val" id="val-aperture">f/5.6</span>
+              </button>
+              <button type="button" class="dial-param-btn" id="tab-iso" onclick="selectDialParam('iso')">
+                <span class="dial-param-label">ISO</span>
+                <span class="dial-param-val" id="val-iso">200</span>
+              </button>
+            </div>
+
+            <div class="tactile-dial-row">
+              <button type="button" class="dial-step-btn" onclick="stepDial(-1)" aria-label="Reduir valor del dial">−</button>
+              <div class="tactile-dial-track" id="tactile-dial-track" role="slider" aria-label="Dial tàctil d'exposició" tabindex="0">
+                <div class="dial-ticks" id="dial-ticks" aria-hidden="true"></div>
+                <div class="dial-needle" aria-hidden="true"></div>
+                <span class="dial-readout-pill" id="dial-center-readout">1/250s</span>
+              </div>
+              <button type="button" class="dial-step-btn" onclick="stepDial(1)" aria-label="Augmentar valor del dial">+</button>
+            </div>
+          </div>
+
+          <!-- Direct Lenses + Shutter + Girar Càmera -->
+          <div class="controls-bottom-row">
+            <div class="lens-group" role="group" aria-label="Selector directe d'objectius">
+              <button type="button" class="lens-btn" id="lens-24" onclick="setFocalLength(24)">24mm</button>
+              <button type="button" class="lens-btn is-active" id="lens-50" onclick="setFocalLength(50)">50mm</button>
+              <button type="button" class="lens-btn" id="lens-85" onclick="setFocalLength(85)">85mm</button>
+            </div>
+
+            <button type="button" class="shutter-btn" id="btn-capture" onclick="captureShot()" aria-label="Fer fotografia">
+              <span class="shutter-core"></span>
+            </button>
+
+            <button type="button" class="rotate-cam-btn" id="btn-rotate-cam" onclick="toggleCameraOrientation()" aria-label="Girar càmera entre Vertical i Horitzontal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+                <polyline points="21 3 21 8 16 8"/>
+              </svg>
+              <span id="rotate-cam-label">Girar</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Challenge Drawer Overlay -->
+        <div class="challenge-drawer" id="challenge-drawer" aria-label="Selector de reptes">
+          <div class="screen-header">
+            <h2 class="title">Reptes de Calella (8)</h2>
+            <button type="button" class="btn btn-sm" onclick="closeChallengeDrawer()">Tancar</button>
+          </div>
+          <div class="manual-upload-row">
+            <span class="data-label">Pujar o substituir JPEG local</span>
+            <button type="button" class="btn btn-sm" onclick="triggerManualUpload(true)">Triar foto per aquest repte</button>
+          </div>
+          <div class="drawer-list" id="drawer-list"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 3: CHALLENGE EVALUATION
+           ============================================================ -->
+      <section class="screen" id="screen-eval" aria-label="Avaluació de la fotografia">
+        <div class="screen-header">
+          <div>
+            <div class="data-label" id="eval-challenge-sub">REPTE 1 DE 8</div>
+            <h2 class="title" id="eval-challenge-title">Església de Santa Maria</h2>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="returnToViewfinder()">Visor</button>
+        </div>
+
+        <div class="panel">
+          <div class="eval-photo-wrap">
+            <img id="eval-photo-preview" class="eval-photo-preview" alt="Captura realitzada">
+          </div>
+          <div class="eval-exif-strip" id="eval-exif-strip"></div>
+        </div>
+
+        <div class="panel">
+          <div class="score-hero-row">
+            <div>
+              <div class="data-label">Puntuació del jurat</div>
+              <div class="score-big" id="eval-score-total">0 / 100</div>
+            </div>
+            <div class="stars-row" id="eval-stars" aria-label="Valoració en estrelles"></div>
+          </div>
+
+          <div class="breakdown-list" id="eval-breakdown-list"></div>
+          <p class="tip-note" id="eval-feedback-text"></p>
+        </div>
+
+        <div class="panel">
+          <div class="data-label">Comparativa amb rivals</div>
+          <div class="rivals-list" id="eval-rivals-list"></div>
+        </div>
+
+        <div class="eval-actions">
+          <button type="button" class="btn" onclick="returnToViewfinder()">Repetir repte</button>
+          <button type="button" class="btn" onclick="downloadCurrentShot()">Desar PNG</button>
+          <button type="button" class="btn btn-primary btn-full" id="btn-next-challenge" onclick="advanceChallenge()">Següent repte</button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 4: FINAL LEAGUE SUMMARY
+           ============================================================ -->
+      <section class="screen" id="screen-summary" aria-label="Resum final de la lliga">
+        <div class="screen-header">
+          <div>
+            <div class="data-label">FOTO-FILM CALELLA · LITE</div>
+            <h2 class="title">Resum de la Lliga</h2>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="goHome()">Inici</button>
+        </div>
+
+        <div class="summary-kpi-grid">
+          <div class="kpi-tile">
+            <div class="data-label">Punts</div>
+            <div class="kpi-val" id="sum-total-pts">0</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="data-label">Mitjana</div>
+            <div class="kpi-val" id="sum-avg-pts">0</div>
+          </div>
+          <div class="kpi-tile">
+            <div class="data-label">Estrelles</div>
+            <div class="kpi-val" id="sum-stars">0/32</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="data-label">Classificació final vs Rivals</div>
+          <div class="rivals-list" id="sum-rivals-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="data-label">Full de contactes (8 reptes)</div>
+          <div class="contact-grid" id="sum-contact-grid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="data-label">Vols passejar per tota Calella?</div>
+          <p class="tip-note">
+            Aquesta versió Lite reuneix 8 reptes fixos. Al joc complet gratuït <strong>fesfotosacalella</strong>, disponible al web oficial de Foto-Film Calella, pots recórrer els carrers de la ciutat en 3D i descobrir tots els monuments.
+          </p>
+        </div>
+
+        <div class="eval-actions">
+          <button type="button" class="btn" onclick="exportLeagueReport()">Exportar resum</button>
+          <button type="button" class="btn" id="btn-reset-league" onclick="resetLeague(this)">Reiniciar lliga</button>
+          <button type="button" class="btn btn-primary btn-full" onclick="continueLeagueFromSummary()">Continuar practicant</button>
+        </div>
+      </section>
+
+      <!-- Hidden File Input for manual photo selection -->
+      <input type="file" id="manual-file-input" class="sr-only" accept="image/*" multiple onchange="handleManualFiles(this)">
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ==================================================================
+       1. DATA: 8 CALELLA CHALLENGES & RIVALS (Backticks for all strings)
+       ================================================================== */
+    const CHALLENGES = [
+      {
+        id: 1,
+        shortName: `Església`,
+        title: `Església de Santa Maria i Sant Nicolau`,
+        location: `Pl. de l'Església, 25 · IPA-8434`,
+        styleInfo: `Barroc i neoclassicisme (s. XVIII) · Portada dels Apòstols i campanar octogonal`,
+        filenames: [
+          `l01_Església_de_Santa_Maria_i_Sant_Nicolau.jpeg`,
+          `L01_Església_de_Santa_Maria_i_Sant_Nicolau.jpeg`,
+          `l01_Esglesia_de_Santa_Maria_i_Sant_Nicolau.jpeg`,
+          `L01_Esglesia_de_Santa_Maria_i_Sant_Nicolau.jpeg`
+        ],
+        ambientEV: 13.5,
+        lightLabel: `Llum dia · Plaça`,
+        idealFocals: [24, 50],
+        preferredOrient: `V`,
+        subject: { x: 0.50, y: 0.36 },
+        sceneType: `church`,
+        rivalScores: { marta: 86, oriol: 79, laia: 82 }
+      },
+      {
+        id: 2,
+        shortName: `Llobet-Guri`,
+        title: `Fàbrica Llobet-Guri`,
+        location: `C. Sant Jaume, 139 · IPA-8425`,
+        styleInfo: `Monumentalisme academicista d'Eusebi Bona i Puig (s. XX)`,
+        filenames: [
+          `L02_Fabrica-Llobet-i-Guri-02.jpeg`
+        ],
+        ambientEV: 13.8,
+        lightLabel: `Sol suau · Façana`,
+        idealFocals: [24, 50],
+        preferredOrient: `H`,
+        subject: { x: 0.46, y: 0.45 },
+        sceneType: `factory`,
+        rivalScores: { marta: 88, oriol: 76, laia: 78 }
+      },
+      {
+        id: 3,
+        shortName: `Passeig Mar`,
+        title: `Passeig de Mar Manuel Puigvert`,
+        location: `Pg. de Mar · IPA-8430 · BCIL 2022`,
+        styleInfo: `Balustrada neoclàssica, fanals històrics i plàtans vora la via R1`,
+        filenames: [
+          `L03_Passeig_de_Mar_Manuel_Puigvert).jpeg`,
+          `L03_Passeig_de_Mar_Manuel_Puigvert.jpeg`
+        ],
+        ambientEV: 14.5,
+        lightLabel: `Llum litoral intensa`,
+        idealFocals: [24, 50],
+        preferredOrient: `H`,
+        subject: { x: 0.42, y: 0.52 },
+        sceneType: `promenade`,
+        rivalScores: { marta: 82, oriol: 87, laia: 75 }
+      },
+      {
+        id: 4,
+        shortName: `Far Calella`,
+        title: `Far de Calella (Capaspre)`,
+        location: `Cim del Capaspre · IPA-8420`,
+        styleInfo: `Obra popular (s. XIX–XX) sobre el penya-segat marítim`,
+        filenames: [
+          `L04_Far_calella.jpeg`
+        ],
+        ambientEV: 14.6,
+        lightLabel: `Sol marítim obert`,
+        idealFocals: [24, 50, 85],
+        preferredOrient: `V`,
+        subject: { x: 0.54, y: 0.34 },
+        sceneType: `lighthouse`,
+        rivalScores: { marta: 84, oriol: 89, laia: 85 }
+      },
+      {
+        id: 5,
+        shortName: `Mercat`,
+        title: `Mercat Municipal de Calella`,
+        location: `Pl. del Rei · IPA-8421 · BCIL 2014`,
+        styleInfo: `Noucentisme (1927) · Porxo d'arcs de punt rodó i finestrals`,
+        filenames: [
+          `L05_Mercat_municipal.jpeg`
+        ],
+        ambientEV: 13.2,
+        lightLabel: `Llum urbana · Porxo`,
+        idealFocals: [24, 50],
+        preferredOrient: `H`,
+        subject: { x: 0.50, y: 0.48 },
+        sceneType: `market`,
+        rivalScores: { marta: 85, oriol: 80, laia: 79 }
+      },
+      {
+        id: 6,
+        shortName: `Torretes`,
+        title: `Les Torretes de Telegrafia`,
+        location: `Cim del Capaspre · IPA-8446 · BCIL 1982`,
+        styleInfo: `Torres de telegrafia òptica de la Patona (inici s. XIX)`,
+        filenames: [
+          `L06_Torretes.jpeg`
+        ],
+        ambientEV: 14.2,
+        lightLabel: `Llum oberta · Turó`,
+        idealFocals: [50, 85],
+        preferredOrient: `V`,
+        subject: { x: 0.48, y: 0.38 },
+        sceneType: `torretes`,
+        rivalScores: { marta: 80, oriol: 83, laia: 88 }
+      },
+      {
+        id: 7,
+        shortName: `Barques`,
+        title: `Caseta i barques de pescadors`,
+        location: `Pg. Manel Puigvert · IPA-53798 · BCIL 2013`,
+        styleInfo: `Patrimoni mariner de 1918 i barques tradicionals a la sorra`,
+        filenames: [
+          `L07_barques2.jpeg`
+        ],
+        ambientEV: 14.0,
+        lightLabel: `Hora daurada · Platja`,
+        idealFocals: [24, 50, 85],
+        preferredOrient: `H`,
+        subject: { x: 0.45, y: 0.56 },
+        sceneType: `boats`,
+        rivalScores: { marta: 78, oriol: 88, laia: 84 }
+      },
+      {
+        id: 8,
+        shortName: `Parc Dalmau`,
+        title: `Parc Dalmau`,
+        location: `C. Sant Jaume, 269 · IPA-52652 · BCIL 2023`,
+        styleInfo: `Noucentisme (1925) · Pineda mediterrània i passeigs ombrívols`,
+        filenames: [
+          `L08_parc_dalmau.jpeg`
+        ],
+        ambientEV: 11.8,
+        lightLabel: `Ombra de pineda`,
+        idealFocals: [24, 50],
+        preferredOrient: `H`,
+        subject: { x: 0.50, y: 0.50 },
+        sceneType: `park`,
+        rivalScores: { marta: 81, oriol: 85, laia: 83 }
+      }
+    ];
+
+    const RIVALS = [
+      { id: `marta`, name: `Marta V.`, specialty: `Arquitectura 24mm` },
+      { id: `oriol`, name: `Oriol C.`, specialty: `Llum litoral` },
+      { id: `laia`, name: `Laia R.`, specialty: `Detall 85mm` }
+    ];
+
+    const SHUTTER_STOPS = [
+      { label: `1/4000`, sec: 1 / 4000 },
+      { label: `1/2000`, sec: 1 / 2000 },
+      { label: `1/1000`, sec: 1 / 1000 },
+      { label: `1/500`, sec: 1 / 500 },
+      { label: `1/250`, sec: 1 / 250 },
+      { label: `1/125`, sec: 1 / 125 },
+      { label: `1/60`, sec: 1 / 60 },
+      { label: `1/30`, sec: 1 / 30 },
+      { label: `1/15`, sec: 1 / 15 },
+      { label: `1/8`, sec: 1 / 8 },
+      { label: `1/4`, sec: 1 / 4 },
+      { label: `1/2`, sec: 0.5 },
+      { label: `1"`, sec: 1 }
+    ];
+
+    const APERTURE_STOPS = [
+      { label: `f/1.8`, f: 1.8 },
+      { label: `f/2.8`, f: 2.8 },
+      { label: `f/4`, f: 4.0 },
+      { label: `f/5.6`, f: 5.6 },
+      { label: `f/8`, f: 8.0 },
+      { label: `f/11`, f: 11.0 },
+      { label: `f/16`, f: 16.0 }
+    ];
+
+    const ISO_STOPS = [100, 200, 400, 800, 1600, 3200, 6400];
+
+    const LENS_ZOOM_FACTORS = {
+      24: 1.08,
+      50: 1.65,
+      85: 2.55
+    };
+
+    /* ==================================================================
+       2. APP STATE & RUNTIME MEDIA CACHE
+       ================================================================== */
+    const state = {
+      theme: `dark`,
+      currentIdx: 0,
+      focal: 50,
+      orientation: `V`, // 'V' (2:3) or 'H' (3:2)
+      gridVisible: true,
+      hudHidden: false,
+      activeDial: `shutter`, // 'shutter' | 'aperture' | 'iso'
+      shutterIdx: 4, // 1/250
+      apertureIdx: 3, // f/5.6
+      isoIdx: 1, // 200
+      panX: 0,
+      panY: 0,
+      results: {} // keyed by challenge id -> { score, stars, focal, orientation, shutterIdx, apertureIdx, isoIdx, evOffset, breakdown, feedback }
+    };
+
+    // In-memory runtime assets (never persisted to setAppState)
+    const loadedChallengeImages = new Map(); // challengeId -> { src, width, height, isRealFile }
+    const capturedThumbnails = new Map(); // challengeId -> dataURL or null
+    let manualTargetChallengeId = null;
+
+    // Geometry cache for dynamic pan boundaries
+    const viewGeo = {
+      frameW: 240,
+      frameH: 360,
+      dispW: 360,
+      dispH: 480,
+      maxPanX: 60,
+      maxPanY: 60
+    };
+
+    /* ==================================================================
+       3. PROCEDURAL FALLBACK GRAPHICS (Only if local JPEGs aren't found)
+       ================================================================== */
+    function createProceduralPortraitDataUrl() {
+      const c = document.createElement(`canvas`);
+      c.width = 540;
+      c.height = 960;
+      const ctx = c.getContext(`2d`);
+      if (!ctx) return ``;
+      const g = ctx.createLinearGradient(0, 0, 0, 960);
+      g.addColorStop(0, `#0c1a24`);
+      g.addColorStop(0.55, `#153342`);
+      g.addColorStop(1, `#0c1214`);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 540, 960);
+
+      // Mediterranean horizon & lighthouse beam
+      ctx.fillStyle = `#1b4658`;
+      ctx.fillRect(0, 650, 540, 310);
+
+      const beam = ctx.createRadialGradient(380, 440, 10, 380, 440, 360);
+      beam.addColorStop(0, `rgba(232, 185, 84, 0.35)`);
+      beam.addColorStop(1, `rgba(232, 185, 84, 0)`);
+      ctx.fillStyle = beam;
+      ctx.fillRect(0, 120, 540, 620);
+
+      // Cliff silhouette
+      ctx.fillStyle = `#0e171b`;
+      ctx.beginPath();
+      ctx.moveTo(260, 650);
+      ctx.lineTo(350, 520);
+      ctx.lineTo(540, 500);
+      ctx.lineTo(540, 680);
+      ctx.closePath();
+      ctx.fill();
+
+      // Lighthouse silhouette
+      ctx.fillStyle = `#edf3f5`;
+      ctx.fillRect(370, 445, 24, 75);
+      ctx.fillStyle = `#e8b954`;
+      ctx.fillRect(374, 430, 16, 15);
+      return c.toDataURL(`image/png`);
+    }
+
+    function createProceduralLogoDataUrl() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <rect width="120" height="120" rx="20" fill="#152024"/>
+        <circle cx="60" cy="60" r="38" fill="none" stroke="#63c7d6" stroke-width="5"/>
+        <circle cx="60" cy="60" r="18" fill="none" stroke="#87d69b" stroke-width="4"/>
+        <line x1="60" y1="22" x2="78" y2="54" stroke="#63c7d6" stroke-width="2.5"/>
+        <line x1="94" y1="60" x2="64" y2="78" stroke="#63c7d6" stroke-width="2.5"/>
+        <line x1="26" y1="60" x2="56" y2="42" stroke="#63c7d6" stroke-width="2.5"/>
+      </svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    function createProceduralMonumentDataUrl(ch) {
+      const c = document.createElement(`canvas`);
+      c.width = 1200;
+      c.height = 900;
+      const ctx = c.getContext(`2d`);
+      if (!ctx) return ``;
+
+      // Sky gradient calibrated to challenge light
+      const sky = ctx.createLinearGradient(0, 0, 0, 640);
+      if (ch.sceneType === `boats`) {
+        sky.addColorStop(0, `#274764`);
+        sky.addColorStop(0.65, `#c97b54`);
+        sky.addColorStop(1, `#f2c683`);
+      } else if (ch.sceneType === `park`) {
+        sky.addColorStop(0, `#1d4035`);
+        sky.addColorStop(1, `#5f8c6c`);
+      } else {
+        sky.addColorStop(0, `#1b4d74`);
+        sky.addColorStop(0.65, `#659fc7`);
+        sky.addColorStop(1, `#cde0eb`);
+      }
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 1200, 900);
+
+      // Ground / plaza / sea
+      ctx.fillStyle = ch.sceneType === `lighthouse` || ch.sceneType === `promenade` || ch.sceneType === `boats` ? `#1e5f7c` : `#c9bca8`;
+      ctx.fillRect(0, 620, 1200, 280);
+
+      // Architectural landmark silhouette by type
+      ctx.save();
+      if (ch.sceneType === `church`) {
+        ctx.fillStyle = `#e6dac6`;
+        ctx.fillRect(360, 280, 440, 350);
+        // Bell tower
+        ctx.fillRect(700, 110, 90, 520);
+        ctx.fillStyle = `#c2b197`;
+        ctx.beginPath();
+        ctx.moveTo(695, 110);
+        ctx.lineTo(745, 50);
+        ctx.lineTo(795, 110);
+        ctx.closePath();
+        ctx.fill();
+        // Rose window & portal
+        ctx.fillStyle = `#3b4b5c`;
+        ctx.beginPath();
+        ctx.arc(540, 385, 48, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(495, 490, 90, 140);
+      } else if (ch.sceneType === `factory`) {
+        ctx.fillStyle = `#dfd7cb`;
+        ctx.fillRect(190, 350, 760, 280);
+        ctx.fillStyle = `#b86d4a`;
+        ctx.fillRect(830, 120, 46, 250);
+        ctx.fillStyle = `#44535c`;
+        for (let i = 0; i < 8; i++) {
+          ctx.fillRect(240 + i * 80, 405, 38, 120);
+        }
+      } else if (ch.sceneType === `promenade`) {
+        ctx.fillStyle = `#d8cfbe`;
+        ctx.fillRect(0, 610, 1200, 290);
+        // Balustrade
+        ctx.fillStyle = `#f0ebe1`;
+        ctx.fillRect(80, 560, 1040, 18);
+        for (let x = 100; x < 1100; x += 48) {
+          ctx.fillRect(x, 578, 16, 48);
+        }
+        // Platanus trees
+        ctx.fillStyle = `#366846`;
+        [240, 540, 860].forEach(tx => {
+          ctx.beginPath();
+          ctx.arc(tx, 340, 110, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = `#594636`;
+          ctx.fillRect(tx - 12, 430, 24, 190);
+          ctx.fillStyle = `#366846`;
+        });
+      } else if (ch.sceneType === `lighthouse`) {
+        ctx.fillStyle = `#48544a`;
+        ctx.beginPath();
+        ctx.moveTo(0, 640);
+        ctx.lineTo(520, 480);
+        ctx.lineTo(950, 470);
+        ctx.lineTo(1200, 610);
+        ctx.lineTo(1200, 900);
+        ctx.lineTo(0, 900);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = `#f4f1ea`;
+        ctx.fillRect(615, 220, 68, 255);
+        ctx.fillStyle = `#d69b3c`;
+        ctx.fillRect(622, 185, 54, 35);
+      } else if (ch.sceneType === `market`) {
+        ctx.fillStyle = `#e7dcc7`;
+        ctx.fillRect(260, 320, 680, 310);
+        ctx.fillStyle = `#495a66`;
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          ctx.arc(360 + i * 160, 510, 52, Math.PI, 0);
+          ctx.lineTo(412 + i * 160, 630);
+          ctx.lineTo(308 + i * 160, 630);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // Water tower
+        ctx.fillStyle = `#b86446`;
+        ctx.fillRect(880, 190, 54, 440);
+      } else if (ch.sceneType === `torretes`) {
+        ctx.fillStyle = `#476342`;
+        ctx.beginPath();
+        ctx.moveTo(0, 720);
+        ctx.quadraticCurveTo(600, 410, 1200, 720);
+        ctx.lineTo(1200, 900);
+        ctx.lineTo(0, 900);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = `#d4c2a3`;
+        ctx.fillRect(460, 260, 95, 260);
+        ctx.fillRect(670, 310, 82, 220);
+      } else if (ch.sceneType === `boats`) {
+        ctx.fillStyle = `#dec397`;
+        ctx.fillRect(0, 635, 1200, 265);
+        // Fisherman house
+        ctx.fillStyle = `#f0ece3`;
+        ctx.fillRect(180, 430, 220, 210);
+        ctx.fillStyle = `#356e8c`;
+        ctx.fillRect(230, 500, 64, 140);
+        // Boats
+        ctx.fillStyle = `#c24c38`;
+        ctx.beginPath();
+        ctx.moveTo(460, 680);
+        ctx.quadraticCurveTo(580, 745, 710, 680);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = `#2f789c`;
+        ctx.beginPath();
+        ctx.moveTo(740, 690);
+        ctx.quadraticCurveTo(850, 745, 960, 690);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        // Park Dalmau pines & stone path
+        ctx.fillStyle = `#9c8c74`;
+        ctx.beginPath();
+        ctx.moveTo(450, 900);
+        ctx.lineTo(560, 580);
+        ctx.lineTo(640, 580);
+        ctx.lineTo(790, 900);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = `#264f38`;
+        [220, 420, 620, 830, 1010].forEach((px, idx) => {
+          ctx.beginPath();
+          ctx.arc(px, 280 + (idx % 2) * 50, 130, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = `#594330`;
+          ctx.fillRect(px - 14, 380, 28, 280);
+          ctx.fillStyle = `#264f38`;
+        });
+      }
+      ctx.restore();
+
+      // Subtle architectural label watermark on procedural fallback only
+      ctx.fillStyle = `rgba(12, 18, 20, 0.55)`;
+      ctx.fillRect(24, 24, 420, 54);
+      ctx.fillStyle = `#edf3f5`;
+      ctx.font = `600 22px sans-serif`;
+      ctx.fillText(ch.title, 40, 58);
+
+      return c.toDataURL(`image/jpeg`, 0.9);
+    }
+
+    /* ==================================================================
+       4. ASSET PRELOADER (./ and ./lite/ + manual file support)
+       ================================================================== */
+    function probeImagePaths(candidates) {
+      return new Promise((resolve) => {
+        let idx = 0;
+        function tryNext() {
+          if (idx >= candidates.length) {
+            resolve(null);
+            return;
+          }
+          const path = candidates[idx++];
+          const img = new Image();
+          img.onload = () => {
+            resolve({ src: path, width: img.naturalWidth || 1200, height: img.naturalHeight || 900 });
+          };
+          img.onerror = tryNext;
+          img.src = path;
+        }
+        tryNext();
+      });
+    }
+
+    async function preloadAllAssets() {
+      // 1. Cover & Logo
+      const coverHit = await probeImagePaths([
+        `./portada_fotofilm_calella_lite_9_16.jpeg`,
+        `./lite/portada_fotofilm_calella_lite_9_16.jpeg`
+      ]);
+      const homeBgImg = document.getElementById(`home-bg-img`);
+      if (homeBgImg) {
+        homeBgImg.src = coverHit ? coverHit.src : createProceduralPortraitDataUrl();
+      }
+
+      const logoHit = await probeImagePaths([
+        `./logo_foto_film_calella_q.jpg`,
+        `./lite/logo_foto_film_calella_q.jpg`
+      ]);
+      const logoImg = document.getElementById(`brand-logo-img`);
+      if (logoImg) {
+        logoImg.src = logoHit ? logoHit.src : createProceduralLogoDataUrl();
+      }
+
+      // 2. All 8 challenges (./ and ./lite/)
+      let realCount = 0;
+      const tasks = CHALLENGES.map(async (ch) => {
+        const candidates = [];
+        ch.filenames.forEach((fname) => {
+          candidates.push(`./${fname}`);
+          candidates.push(`./lite/${fname}`);
+        });
+        const hit = await probeImagePaths(candidates);
+        if (hit) {
+          realCount++;
+          loadedChallengeImages.set(ch.id, {
+            src: hit.src,
+            width: hit.width,
+            height: hit.height,
+            isRealFile: true
+          });
+        } else {
+          loadedChallengeImages.set(ch.id, {
+            src: createProceduralMonumentDataUrl(ch),
+            width: 1200,
+            height: 900,
+            isRealFile: false
+          });
+        }
+      });
+
+      await Promise.all(tasks);
+
+      const statusEl = document.getElementById(`preload-status-text`);
+      if (statusEl) {
+        statusEl.textContent = realCount === CHALLENGES.length
+          ? `8/8 imatges locals carregades correctament`
+          : realCount > 0
+            ? `${realCount}/8 fotos locals trobades (la resta amb vista de pràctica)`
+            : `Mode demostració actiu · Pots carregar les teves fotos locals`;
+      }
+
+      // Refresh active camera image if user already started
+      if (document.getElementById(`screen-camera`)?.classList.contains(`is-active`)) {
+        loadChallengeIntoViewfinder(state.currentIdx, false);
+      }
+    }
+
+    function triggerManualUpload(forCurrentOnly) {
+      manualTargetChallengeId = forCurrentOnly ? CHALLENGES[state.currentIdx].id : null;
+      const input = document.getElementById(`manual-file-input`);
+      if (input) {
+        input.value = ``;
+        input.click();
+      }
+    }
+
+    function handleManualFiles(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+
+      files.forEach((file, fIdx) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target?.result;
+          if (typeof dataUrl !== `string`) return;
+          const img = new Image();
+          img.onload = () => {
+            let targetCh = null;
+            if (manualTargetChallengeId !== null && files.length === 1) {
+              targetCh = CHALLENGES.find((c) => c.id === manualTargetChallengeId) || CHALLENGES[state.currentIdx];
+            } else {
+              const lower = file.name.toLowerCase();
+              targetCh = CHALLENGES.find((c) => {
+                const numStr = String(c.id).padStart(2, `0`);
+                return lower.includes(`l${numStr}`) || lower.includes(c.shortName.toLowerCase().slice(0, 5));
+              }) || CHALLENGES[fIdx % CHALLENGES.length];
+            }
+
+            if (targetCh) {
+              loadedChallengeImages.set(targetCh.id, {
+                src: dataUrl,
+                width: img.naturalWidth || 1200,
+                height: img.naturalHeight || 900,
+                isRealFile: true
+              });
+
+              const statusEl = document.getElementById(`preload-status-text`);
+              if (statusEl) {
+                const realTotal = Array.from(loadedChallengeImages.values()).filter((x) => x.isRealFile).length;
+                statusEl.textContent = `${realTotal}/8 fotos locals carregades manualment`;
+              }
+
+              if (CHALLENGES[state.currentIdx].id === targetCh.id) {
+                loadChallengeIntoViewfinder(state.currentIdx, false);
+              }
+            }
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ==================================================================
+       5. THEME & NAVIGATION
+       ================================================================== */
+    function applyTheme(theme) {
+      state.theme = theme === `light` ? `light` : `dark`;
+      document.documentElement.setAttribute(`data-theme`, state.theme);
+      const isLight = state.theme === `light`;
+      const label = isLight ? `Mode Clar` : `Mode Fosc`;
+      const camLabel = isLight ? `Clar` : `Fosc`;
+      const iconSvg = isLight
+        ? `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>`
+        : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+      const lHome = document.getElementById(`theme-label-home`);
+      const iHome = document.getElementById(`theme-icon-home`);
+      const lCam = document.getElementById(`theme-label-cam`);
+      const iCam = document.getElementById(`theme-icon-cam`);
+      if (lHome) lHome.textContent = label;
+      if (iHome) iHome.innerHTML = iconSvg;
+      if (lCam) lCam.textContent = camLabel;
+      if (iCam) iCam.innerHTML = iconSvg;
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === `dark` ? `light` : `dark`);
+      persistAppState();
+    }
+
+    function showScreen(screenId) {
+      document.querySelectorAll(`.screen`).forEach((el) => {
+        el.classList.toggle(`is-active`, el.id === screenId);
+      });
+    }
+
+    function goHome() {
+      closeChallengeDrawer();
+      renderHomeUI();
+      showScreen(`screen-home`);
+    }
+
+    function startOrResumeGame() {
+      const firstIncomplete = CHALLENGES.findIndex((c) => !state.results[c.id]);
+      const startIdx = firstIncomplete >= 0 ? firstIncomplete : state.currentIdx;
+      openChallenge(startIdx);
+    }
+
+    function openChallenge(idx) {
+      state.currentIdx = Math.max(0, Math.min(CHALLENGES.length - 1, idx));
+      closeChallengeDrawer();
+      showScreen(`screen-camera`);
+      loadChallengeIntoViewfinder(state.currentIdx, true);
+      persistAppState();
+    }
+
+    function renderHomeUI() {
+      const doneIds = Object.keys(state.results);
+      const doneCount = doneIds.length;
+      const totalPts = doneIds.reduce((acc, k) => acc + (state.results[k]?.score || 0), 0);
+
+      const playBtn = document.getElementById(`btn-play-main`);
+      if (playBtn) {
+        playBtn.textContent = doneCount > 0 && doneCount < 8
+          ? `Continuar lliga (${doneCount}/8)`
+          : doneCount === 8
+            ? `Tornar a practicar (8/8)`
+            : `Jugar`;
+      }
+
+      const leagueBtn = document.getElementById(`btn-view-league-home`);
+      if (leagueBtn) {
+        leagueBtn.textContent = `Resum lliga (${doneCount}/8)`;
+      }
+
+      const totalScoreEl = document.getElementById(`home-total-score`);
+      if (totalScoreEl) {
+        totalScoreEl.textContent = `${totalPts} pts`;
+      }
+
+      const chipsEl = document.getElementById(`home-challenges-chips`);
+      if (chipsEl) {
+        chipsEl.innerHTML = CHALLENGES.map((ch, idx) => {
+          const res = state.results[ch.id];
+          const cls = res ? `challenge-chip is-done` : `challenge-chip`;
+          const scoreTxt = res ? `${res.score}p` : `0${ch.id}`;
+          return `<button type="button" class="${cls}" onclick="openChallenge(${idx})">
+            <span>${scoreTxt}</span>
+            <span class="challenge-chip-sub">${ch.shortName}</span>
+          </button>`;
+        }).join(``);
+      }
+    }
+
+    /* ==================================================================
+       6. VIEWFINDER, DYNAMIC PAN LIMITS & EXPOSURE DIAL
+       ================================================================== */
+    function loadChallengeIntoViewfinder(idx, resetPan) {
+      const ch = CHALLENGES[idx];
+      if (!ch) return;
+
+      const asset = loadedChallengeImages.get(ch.id) || {
+        src: createProceduralMonumentDataUrl(ch),
+        width: 1200,
+        height: 900,
+        isRealFile: false
+      };
+      if (!loadedChallengeImages.has(ch.id)) {
+        loadedChallengeImages.set(ch.id, asset);
+      }
+
+      const imgEl = document.getElementById(`stage-photo`);
+      if (imgEl) {
+        imgEl.src = asset.src;
+      }
+
+      const numEl = document.getElementById(`hud-challenge-num`);
+      const nameEl = document.getElementById(`hud-challenge-name`);
+      if (numEl) numEl.textContent = `REPTE ${idx + 1}/8`;
+      if (nameEl) nameEl.textContent = ch.shortName;
+
+      if (resetPan) {
+        state.panX = 0;
+        state.panY = 0;
+      }
+
+      updateViewfinderLayout();
+      updateExposureUI();
+    }
+
+    function computeExposureOffset() {
+      const ch = CHALLENGES[state.currentIdx];
+      const t = SHUTTER_STOPS[state.shutterIdx].sec;
+      const f = APERTURE_STOPS[state.apertureIdx].f;
+      const iso = ISO_STOPS[state.isoIdx];
+      const cameraEV = Math.log2((f * f) / t) - Math.log2(iso / 100);
+      // Positive offset = brighter image than scene ambient, negative = darker
+      return ch.ambientEV - cameraEV;
+    }
+
+    function updateExposureUI() {
+      const shutter = SHUTTER_STOPS[state.shutterIdx];
+      const aperture = APERTURE_STOPS[state.apertureIdx];
+      const iso = ISO_STOPS[state.isoIdx];
+
+      const vS = document.getElementById(`val-shutter`);
+      const vA = document.getElementById(`val-aperture`);
+      const vI = document.getElementById(`val-iso`);
+      if (vS) vS.textContent = shutter.label;
+      if (vA) vA.textContent = aperture.label;
+      if (vI) vI.textContent = String(iso);
+
+      const readout = document.getElementById(`dial-center-readout`);
+      if (readout) {
+        readout.textContent = state.activeDial === `shutter`
+          ? `${shutter.label}s`
+          : state.activeDial === `aperture`
+            ? aperture.label
+            : `ISO ${iso}`;
+      }
+
+      // Shift tactile ticks visually to mirror physical dial rotation
+      const ticksWrap = document.getElementById(`dial-ticks`);
+      if (ticksWrap) {
+        const idxVal = state.activeDial === `shutter`
+          ? state.shutterIdx
+          : state.activeDial === `aperture`
+            ? state.apertureIdx
+            : state.isoIdx;
+        const offsetPx = ((idxVal % 6) - 2.5) * 6;
+        ticksWrap.style.transform = `translateX(${-offsetPx}px)`;
+      }
+
+      // Live EV badge
+      const evOffset = computeExposureOffset();
+      const evStr = `${evOffset >= 0 ? `+` : ``}${evOffset.toFixed(1)} EV`;
+      const evBadge = document.getElementById(`ev-live-badge`);
+      if (evBadge) {
+        evBadge.textContent = evStr;
+        evBadge.classList.remove(`is-good`, `is-warn`, `is-bad`);
+        const absEv = Math.abs(evOffset);
+        if (absEv <= 0.6) evBadge.classList.add(`is-good`);
+        else if (absEv <= 1.6) evBadge.classList.add(`is-warn`);
+        else evBadge.classList.add(`is-bad`);
+      }
+
+      // Apply subtle exposure brightness ONLY when HUD is visible; pure original when HUD is hidden
+      const photoLayer = document.getElementById(`photo-layer`);
+      if (photoLayer) {
+        if (state.hudHidden) {
+          photoLayer.style.filter = `none`;
+        } else {
+          const brightness = Math.max(0.38, Math.min(1.85, Math.pow(2, evOffset * 0.42)));
+          photoLayer.style.filter = `brightness(${brightness.toFixed(3)})`;
+        }
+      }
+    }
+
+    function updateViewfinderLayout() {
+      const stage = document.getElementById(`camera-stage`);
+      const vfBox = document.getElementById(`viewfinder-box`);
+      const photoLayer = document.getElementById(`photo-layer`);
+      if (!stage || !vfBox || !photoLayer) return;
+
+      const stageW = stage.clientWidth || 390;
+      const stageH = stage.clientHeight || 700;
+
+      // Available framing zone between top HUD (60px) and bottom controls (220px)
+      const availW = Math.max(200, stageW - 28);
+      const availH = Math.max(180, stageH - 295);
+
+      let frameW, frameH;
+      if (state.orientation === `V`) {
+        // Vertical 2:3 framing inside portrait mobile
+        const targetRatio = 2 / 3;
+        if (availW / availH > targetRatio) {
+          frameH = availH;
+          frameW = frameH * targetRatio;
+        } else {
+          frameW = availW;
+          frameH = frameW / targetRatio;
+        }
+      } else {
+        // Horizontal 3:2 framing while holding phone upright
+        const targetRatio = 3 / 2;
+        if (availW / availH > targetRatio) {
+          frameH = availH;
+          frameW = frameH * targetRatio;
+        } else {
+          frameW = availW;
+          frameH = frameW / targetRatio;
+        }
+      }
+
+      viewGeo.frameW = Math.round(frameW);
+      viewGeo.frameH = Math.round(frameH);
+
+      vfBox.style.width = `${viewGeo.frameW}px`;
+      vfBox.style.height = `${viewGeo.frameH}px`;
+
+      // Calculate photo display size from natural image dimensions + focal length
+      const ch = CHALLENGES[state.currentIdx];
+      const asset = loadedChallengeImages.get(ch.id) || { width: 1200, height: 900 };
+      const imgW = asset.width || 1200;
+      const imgH = asset.height || 900;
+
+      // Base cover scale guarantees photo covers entire frame even at 24mm
+      const coverScale = Math.max(viewGeo.frameW / imgW, viewGeo.frameH / imgH);
+      const lensZoom = LENS_ZOOM_FACTORS[state.focal] || 1.65;
+
+      viewGeo.dispW = imgW * coverScale * lensZoom;
+      viewGeo.dispH = imgH * coverScale * lensZoom;
+
+      // Dynamic optimal pan margins: exact flush reach to all 4 edges & corners
+      viewGeo.maxPanX = Math.max(0, (viewGeo.dispW - viewGeo.frameW) / 2);
+      viewGeo.maxPanY = Math.max(0, (viewGeo.dispH - viewGeo.frameH) / 2);
+
+      // Clamp current pan cleanly inside dynamic margins
+      state.panX = Math.max(-viewGeo.maxPanX, Math.min(viewGeo.maxPanX, state.panX));
+      state.panY = Math.max(-viewGeo.maxPanY, Math.min(viewGeo.maxPanY, state.panY));
+
+      // Center of viewfinder sits slightly shifted upward to match visor-layer padding
+      const visorCenterOffsetY = (60 - 215) / 2; // -77.5px from stage center
+
+      photoLayer.style.width = `${Math.round(viewGeo.dispW)}px`;
+      photoLayer.style.height = `${Math.round(viewGeo.dispH)}px`;
+      photoLayer.style.transform = `translate3d(calc(-50% + ${state.panX.toFixed(1)}px), calc(-50% + ${(visorCenterOffsetY + state.panY).toFixed(1)}px), 0)`;
+
+      // Update indicator labels
+      const orientTag = document.getElementById(`vf-orient-tag`);
+      const focalTag = document.getElementById(`vf-focal-tag`);
+      if (orientTag) orientTag.textContent = state.orientation === `V` ? `VERTICAL 2:3` : `HORITZONTAL 3:2`;
+      if (focalTag) focalTag.textContent = `${state.focal}mm`;
+
+      const rotBtn = document.getElementById(`btn-rotate-cam`);
+      const rotLbl = document.getElementById(`rotate-cam-label`);
+      if (rotBtn) rotBtn.classList.toggle(`is-horizontal`, state.orientation === `H`);
+      if (rotLbl) rotLbl.textContent = state.orientation === `V` ? `Girar H` : `Girar V`;
+
+      // Update lens pills
+      [24, 50, 85].forEach((f) => {
+        const el = document.getElementById(`lens-${f}`);
+        if (el) el.classList.toggle(`is-active`, state.focal === f);
+      });
+
+      // Update grid toggle state
+      const gridEl = document.getElementById(`thirds-grid`);
+      const gridBtn = document.getElementById(`btn-grid-toggle`);
+      if (gridEl) gridEl.classList.toggle(`is-visible`, state.gridVisible);
+      if (gridBtn) {
+        gridBtn.classList.toggle(`is-active`, state.gridVisible);
+        gridBtn.setAttribute(`aria-pressed`, String(state.gridVisible));
+      }
+    }
+
+    function setFocalLength(mm) {
+      state.focal = mm;
+      updateViewfinderLayout();
+    }
+
+    function toggleCameraOrientation() {
+      state.orientation = state.orientation === `V` ? `H` : `V`;
+      updateViewfinderLayout();
+    }
+
+    function toggleGrid() {
+      state.gridVisible = !state.gridVisible;
+      updateViewfinderLayout();
+    }
+
+    function toggleHudVisibility() {
+      state.hudHidden = !state.hudHidden;
+      const camScreen = document.getElementById(`screen-camera`);
+      if (camScreen) {
+        camScreen.classList.toggle(`hud-hidden`, state.hudHidden);
+      }
+      updateExposureUI();
+    }
+
+    /* ==================================================================
+       7. TOUCH / POINTER PANNING & TACTILE DIAL INTERACTION
+       ================================================================== */
+    function initInteractions() {
+      // Pan photo stage
+      const stage = document.getElementById(`camera-stage`);
+      if (stage) {
+        let dragging = false;
+        let startX = 0;
+        let startY = 0;
+        let originPanX = 0;
+        let originPanY = 0;
+
+        stage.addEventListener(`pointerdown`, (e) => {
+          if (state.hudHidden) {
+            toggleHudVisibility();
+            return;
+          }
+          dragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          originPanX = state.panX;
+          originPanY = state.panY;
+          stage.setPointerCapture(e.pointerId);
+        });
+
+        stage.addEventListener(`pointermove`, (e) => {
+          if (!dragging || state.hudHidden) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          state.panX = Math.max(-viewGeo.maxPanX, Math.min(viewGeo.maxPanX, originPanX + dx));
+          state.panY = Math.max(-viewGeo.maxPanY, Math.min(viewGeo.maxPanY, originPanY + dy));
+          const photoLayer = document.getElementById(`photo-layer`);
+          if (photoLayer) {
+            const visorCenterOffsetY = (60 - 215) / 2;
+            photoLayer.style.transform = `translate3d(calc(-50% + ${state.panX.toFixed(1)}px), calc(-50% + ${(visorCenterOffsetY + state.panY).toFixed(1)}px), 0)`;
+          }
+        });
+
+        const endDrag = () => { dragging = false; };
+        stage.addEventListener(`pointerup`, endDrag);
+        stage.addEventListener(`pointercancel`, endDrag);
+      }
+
+      // Build tactile dial ticks
+      const ticksWrap = document.getElementById(`dial-ticks`);
+      if (ticksWrap) {
+        let html = ``;
+        for (let i = 0; i < 25; i++) {
+          html += `<span class="dial-tick ${i % 4 === 0 ? `is-major` : ``}"></span>`;
+        }
+        ticksWrap.innerHTML = html;
+      }
+
+      // Tactile horizontal dial scrub
+      const dialTrack = document.getElementById(`tactile-dial-track`);
+      if (dialTrack) {
+        let scrubbing = false;
+        let lastX = 0;
+        let accumDx = 0;
+        const pxPerStep = 20;
+
+        dialTrack.addEventListener(`pointerdown`, (e) => {
+          scrubbing = true;
+          lastX = e.clientX;
+          accumDx = 0;
+          dialTrack.setPointerCapture(e.pointerId);
+        });
+
+        dialTrack.addEventListener(`pointermove`, (e) => {
+          if (!scrubbing) return;
+          const dx = e.clientX - lastX;
+          lastX = e.clientX;
+          accumDx += dx;
+          while (Math.abs(accumDx) >= pxPerStep) {
+            const dir = accumDx > 0 ? 1 : -1;
+            accumDx -= dir * pxPerStep;
+            stepDial(dir);
+          }
+        });
+
+        const endScrub = () => { scrubbing = false; };
+        dialTrack.addEventListener(`pointerup`, endScrub);
+        dialTrack.addEventListener(`pointercancel`, endScrub);
+
+        dialTrack.addEventListener(`keydown`, (e) => {
+          if (e.key === `ArrowRight` || e.key === `ArrowUp`) {
+            e.preventDefault();
+            stepDial(1);
+          } else if (e.key === `ArrowLeft` || e.key === `ArrowDown`) {
+            e.preventDefault();
+            stepDial(-1);
+          }
+        });
+      }
+
+      window.addEventListener(`resize`, () => {
+        if (document.getElementById(`screen-camera`)?.classList.contains(`is-active`)) {
+          updateViewfinderLayout();
+        }
+      });
+    }
+
+    function selectDialParam(param) {
+      state.activeDial = param;
+      [`shutter`, `aperture`, `iso`].forEach((p) => {
+        const el = document.getElementById(`tab-${p}`);
+        if (el) el.classList.toggle(`is-active`, p === param);
+      });
+      updateExposureUI();
+    }
+
+    function stepDial(delta) {
+      if (state.activeDial === `shutter`) {
+        state.shutterIdx = Math.max(0, Math.min(SHUTTER_STOPS.length - 1, state.shutterIdx + delta));
+      } else if (state.activeDial === `aperture`) {
+        state.apertureIdx = Math.max(0, Math.min(APERTURE_STOPS.length - 1, state.apertureIdx + delta));
+      } else {
+        state.isoIdx = Math.max(0, Math.min(ISO_STOPS.length - 1, state.isoIdx + delta));
+      }
+      updateExposureUI();
+    }
+
+    /* ==================================================================
+       8. CHALLENGE DRAWER
+       ================================================================== */
+    function openChallengeDrawer() {
+      const drawer = document.getElementById(`challenge-drawer`);
+      const listEl = document.getElementById(`drawer-list`);
+      if (!drawer || !listEl) return;
+
+      listEl.innerHTML = CHALLENGES.map((ch, idx) => {
+        const res = state.results[ch.id];
+        const isCurrent = idx === state.currentIdx;
+        const badge = res ? `${res.score}/100` : `Pendent`;
+        return `<button type="button" class="drawer-item ${isCurrent ? `is-current` : ``}" onclick="openChallenge(${idx})">
+          <div>
+            <div class="data-label">Repte ${idx + 1}/8 · ${ch.lightLabel}</div>
+            <div style="font-weight: 600;">${ch.title}</div>
+          </div>
+          <span class="mono-num" style="font-size: var(--label-size);">${badge}</span>
+        </button>`;
+      }).join(``);
+
+      drawer.classList.add(`is-open`);
+    }
+
+    function closeChallengeDrawer() {
+      const drawer = document.getElementById(`challenge-drawer`);
+      if (drawer) drawer.classList.remove(`is-open`);
+    }
+
+    /* ==================================================================
+       9. CAPTURE, SCORING ENGINE & RIVALS COMPARISON
+       ================================================================== */
+    function renderCapturedDataUrl(ch) {
+      const asset = loadedChallengeImages.get(ch.id);
+      if (!asset) return null;
+
+      const outW = state.orientation === `V` ? 640 : 960;
+      const outH = state.orientation === `V` ? 960 : 640;
+
+      const canvas = document.createElement(`canvas`);
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext(`2d`);
+      if (!ctx) return null;
+
+      const img = document.getElementById(`stage-photo`);
+      if (!img || !img.complete || !img.naturalWidth) return asset.src;
+
+      const natW = img.naturalWidth;
+      const natH = img.naturalHeight;
+
+      // Map viewfinder crop region back to natural image pixels
+      const scaleToNatX = natW / viewGeo.dispW;
+      const scaleToNatY = natH / viewGeo.dispH;
+
+      const cropLeftDisp = (viewGeo.dispW - viewGeo.frameW) / 2 - state.panX;
+      const cropTopDisp = (viewGeo.dispH - viewGeo.frameH) / 2 - state.panY;
+
+      const sx = Math.max(0, cropLeftDisp * scaleToNatX);
+      const sy = Math.max(0, cropTopDisp * scaleToNatY);
+      const sw = Math.min(natW - sx, viewGeo.frameW * scaleToNatX);
+      const sh = Math.min(natH - sy, viewGeo.frameH * scaleToNatY);
+
+      const evOffset = computeExposureOffset();
+      const brightness = Math.max(0.45, Math.min(1.75, Math.pow(2, evOffset * 0.42)));
+
+      ctx.save();
+      ctx.filter = `brightness(${brightness.toFixed(3)})`;
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
+      ctx.restore();
+
+      try {
+        return canvas.toDataURL(`image/png`);
+      } catch (_err) {
+        // Fallback if opened via file:// with tainted canvas
+        return asset.src;
+      }
+    }
+
+    function evaluateShot(ch) {
+      // Normalized crop window [0..1] inside the full photo
+      const normLeft = ((viewGeo.dispW - viewGeo.frameW) / 2 - state.panX) / viewGeo.dispW;
+      const normTop = ((viewGeo.dispH - viewGeo.frameH) / 2 - state.panY) / viewGeo.dispH;
+      const normW = viewGeo.frameW / viewGeo.dispW;
+      const normH = viewGeo.frameH / viewGeo.dispH;
+
+      // Where does the monument subject sit inside the user's viewfinder? [0..1, 0..1]
+      const u = (ch.subject.x - normLeft) / normW;
+      const v = (ch.subject.y - normTop) / normH;
+
+      // 1. Composició i Terços (0..30)
+      let compScore = 10;
+      const insideFrame = u >= 0.12 && u <= 0.88 && v >= 0.12 && v <= 0.88;
+      if (insideFrame) {
+        const thirdsPoints = [
+          [1 / 3, 1 / 3], [2 / 3, 1 / 3],
+          [1 / 3, 2 / 3], [2 / 3, 2 / 3],
+          [0.5, 1 / 3]
+        ];
+        let minDist = 1;
+        thirdsPoints.forEach(([tx, ty]) => {
+          const d = Math.hypot(u - tx, v - ty);
+          if (d < minDist) minDist = d;
+        });
+        // Smooth reward: closer to rule-of-thirds power point -> up to 30
+        compScore = Math.round(Math.max(16, 30 - minDist * 38));
+      } else {
+        compScore = 11;
+      }
+
+      // 2. Enquadrament i Òptica (0..25)
+      let opticsScore = 14;
+      const focalFit = ch.idealFocals.includes(state.focal);
+      const orientFit = state.orientation === ch.preferredOrient;
+      if (focalFit) opticsScore += 6;
+      else opticsScore += 2;
+      if (orientFit) opticsScore += 5;
+      else opticsScore += 2;
+      opticsScore = Math.min(25, opticsScore);
+
+      // 3. Exposició EV (0..25)
+      const evOffset = computeExposureOffset();
+      const absEv = Math.abs(evOffset);
+      let expScore;
+      if (absEv <= 0.45) expScore = 25;
+      else if (absEv <= 1.0) expScore = 21;
+      else if (absEv <= 1.8) expScore = 15;
+      else if (absEv <= 2.7) expScore = 9;
+      else expScore = 5;
+
+      // 4. Nitidesa i Tècnica (0..20)
+      const t = SHUTTER_STOPS[state.shutterIdx].sec;
+      const iso = ISO_STOPS[state.isoIdx];
+      const f = APERTURE_STOPS[state.apertureIdx].f;
+      let techScore = 20;
+      const minSafeShutter = 1 / (state.focal * 1.1);
+      if (t > minSafeShutter * 2.5) techScore -= 7;
+      else if (t > minSafeShutter) techScore -= 3;
+      if (iso >= 3200) techScore -= 5;
+      else if (iso >= 1600) techScore -= 2;
+      if (f < 2.8 && state.focal === 24) techScore -= 2;
+      techScore = Math.max(6, Math.min(20, techScore));
+
+      const total = Math.max(0, Math.min(100, compScore + opticsScore + expScore + techScore));
+      const stars = total >= 88 ? 4 : total >= 74 ? 3 : total >= 56 ? 2 : 1;
+
+      // Constructive Catalan feedback
+      const tips = [];
+      if (!insideFrame) {
+        tips.push(`El motiu principal queda massa prop del marge; mou la càmera per situar-lo prop d'un punt fort dels terços.`);
+      } else if (compScore >= 26) {
+        tips.push(`Molt bon equilibri compositiu sobre la regla dels terços.`);
+      } else {
+        tips.push(`Prova d'ajustar lleugerament l'enquadrament perquè l'element protagonista coincideixi amb una intersecció dels terços.`);
+      }
+
+      if (absEv > 1.0) {
+        tips.push(evOffset > 0
+          ? `L'escena ha sortit massa clara (+${evOffset.toFixed(1)} EV): tanca diafragma o puja velocitat d'obturació.`
+          : `L'escena ha quedat subexposada (${evOffset.toFixed(1)} EV): obre diafragma o baixa l'obturació.`);
+      }
+      if (t > minSafeShutter) {
+        tips.push(`Amb ${state.focal}mm convé disparar a 1/${Math.ceil(state.focal)}s o més ràpid per evitar trepidació.`);
+      }
+
+      return {
+        id: ch.id,
+        score: total,
+        stars,
+        focal: state.focal,
+        orientation: state.orientation,
+        shutterIdx: state.shutterIdx,
+        apertureIdx: state.apertureIdx,
+        isoIdx: state.isoIdx,
+        evOffset: Number(evOffset.toFixed(2)),
+        breakdown: [
+          { label: `Composició i terços`, val: compScore, max: 30 },
+          { label: `Enquadrament i òptica`, val: opticsScore, max: 25 },
+          { label: `Exposició (EV)`, val: expScore, max: 25 },
+          { label: `Nitidesa i tècnica`, val: techScore, max: 20 }
+        ],
+        feedback: tips.join(` `)
+      };
+    }
+
+    function captureShot() {
+      const ch = CHALLENGES[state.currentIdx];
+      if (!ch) return;
+
+      const capturedUrl = renderCapturedDataUrl(ch);
+      if (capturedUrl) {
+        capturedThumbnails.set(ch.id, capturedUrl);
+      }
+
+      const result = evaluateShot(ch);
+      state.results[ch.id] = result;
+      persistAppState();
+
+      renderEvaluationScreen(ch, result, capturedUrl);
+      showScreen(`screen-eval`);
+    }
+
+    function renderEvaluationScreen(ch, result, capturedUrl) {
+      const subEl = document.getElementById(`eval-challenge-sub`);
+      const titleEl = document.getElementById(`eval-challenge-title`);
+      if (subEl) subEl.textContent = `REPTE ${ch.id} DE 8 · ${ch.location}`;
+      if (titleEl) titleEl.textContent = ch.title;
+
+      const previewEl = document.getElementById(`eval-photo-preview`);
+      if (previewEl) {
+        previewEl.src = capturedUrl || loadedChallengeImages.get(ch.id)?.src || ``;
+      }
+
+      const exifEl = document.getElementById(`eval-exif-strip`);
+      if (exifEl) {
+        const sLbl = SHUTTER_STOPS[result.shutterIdx].label;
+        const aLbl = APERTURE_STOPS[result.apertureIdx].label;
+        const iLbl = ISO_STOPS[result.isoIdx];
+        const oLbl = result.orientation === `V` ? `Vertical 2:3` : `Horitzontal 3:2`;
+        exifEl.innerHTML = [
+          `${result.focal}mm`,
+          `${sLbl}s`,
+          aLbl,
+          `ISO ${iLbl}`,
+          oLbl,
+          `${result.evOffset >= 0 ? `+` : ``}${result.evOffset.toFixed(1)} EV`
+        ].map((t) => `<span class="exif-chip">${t}</span>`).join(``);
+      }
+
+      const totalEl = document.getElementById(`eval-score-total`);
+      if (totalEl) totalEl.textContent = `${result.score} / 100`;
+
+      const starsEl = document.getElementById(`eval-stars`);
+      if (starsEl) {
+        starsEl.textContent = `★`.repeat(result.stars) + `☆`.repeat(4 - result.stars);
+      }
+
+      const breakdownEl = document.getElementById(`eval-breakdown-list`);
+      if (breakdownEl) {
+        breakdownEl.innerHTML = result.breakdown.map((b) => {
+          const pct = Math.round((b.val / b.max) * 100);
+          const tier = pct >= 80 ? `is-high` : pct >= 55 ? `is-mid` : `is-low`;
+          return `<div class="breakdown-item">
+            <div class="breakdown-head">
+              <span>${b.label}</span>
+              <span class="mono-num">${b.val}/${b.max}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${tier}" style="width: ${pct}%;"></div>
+            </div>
+          </div>`;
+        }).join(``);
+      }
+
+      const feedbackEl = document.getElementById(`eval-feedback-text`);
+      if (feedbackEl) feedbackEl.textContent = result.feedback;
+
+      // Rivals comparison for this challenge
+      const rivalsEl = document.getElementById(`eval-rivals-list`);
+      if (rivalsEl) {
+        const board = [
+          { name: `Tu (Foto-Film Lite)`, score: result.score, isPlayer: true },
+          ...RIVALS.map((r) => ({ name: `${r.name} · ${r.specialty}`, score: ch.rivalScores[r.id], isPlayer: false }))
+        ].sort((a, b) => b.score - a.score);
+
+        rivalsEl.innerHTML = board.map((row, idx) => `
+          <div class="rival-row ${row.isPlayer ? `is-player` : ``}">
+            <span>#${idx + 1} ${row.name}</span>
+            <span class="mono-num">${row.score} pts</span>
+          </div>
+        `).join(``);
+      }
+
+      const nextBtn = document.getElementById(`btn-next-challenge`);
+      if (nextBtn) {
+        const allDone = Object.keys(state.results).length === CHALLENGES.length;
+        nextBtn.textContent = state.currentIdx === CHALLENGES.length - 1 || allDone
+          ? `Veure resum final de la lliga`
+          : `Següent repte (${state.currentIdx + 2}/8)`;
+      }
+    }
+
+    function returnToViewfinder() {
+      showScreen(`screen-camera`);
+      updateViewfinderLayout();
+    }
+
+    function advanceChallenge() {
+      const doneCount = Object.keys(state.results).length;
+      if (state.currentIdx === CHALLENGES.length - 1 || doneCount === CHALLENGES.length) {
+        openSummaryScreen();
+      } else {
+        openChallenge(state.currentIdx + 1);
+      }
+    }
+
+    function downloadCurrentShot() {
+      const ch = CHALLENGES[state.currentIdx];
+      const thumb = capturedThumbnails.get(ch.id);
+      if (!thumb || !thumb.startsWith(`data:image/png;base64,`)) return;
+      const base64 = thumb.split(`,`)[1];
+      const fname = `calella_repte_${ch.id}_${state.orientation}.png`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: base64,
+          contentType: `image/png`,
+          encoding: `base64`,
+          filename: fname
+        });
+      } else {
+        const link = document.createElement(`a`);
+        link.href = thumb;
+        link.download = fname;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+    }
+
+    /* ==================================================================
+       10. FINAL LEAGUE SUMMARY
+       ================================================================== */
+    function openSummaryScreen() {
+      renderSummaryScreen();
+      showScreen(`screen-summary`);
+    }
+
+    function renderSummaryScreen() {
+      const completed = Object.values(state.results);
+      const totalPts = completed.reduce((acc, r) => acc + r.score, 0);
+      const avgPts = completed.length ? Math.round(totalPts / completed.length) : 0;
+      const totalStars = completed.reduce((acc, r) => acc + r.stars, 0);
+
+      const tEl = document.getElementById(`sum-total-pts`);
+      const aEl = document.getElementById(`sum-avg-pts`);
+      const sEl = document.getElementById(`sum-stars`);
+      if (tEl) tEl.textContent = String(totalPts);
+      if (aEl) aEl.textContent = String(avgPts);
+      if (sEl) sEl.textContent = `${totalStars}/32`;
+
+      const rivalsList = document.getElementById(`sum-rivals-list`);
+      if (rivalsList) {
+        const board = [
+          { name: `Tu (${completed.length}/8 reptes)`, score: totalPts, isPlayer: true },
+          ...RIVALS.map((r) => ({
+            name: `${r.name} · ${r.specialty}`,
+            score: CHALLENGES.reduce((acc, ch) => acc + ch.rivalScores[r.id], 0),
+            isPlayer: false
+          }))
+        ].sort((a, b) => b.score - a.score);
+
+        rivalsList.innerHTML = board.map((row, idx) => `
+          <div class="rival-row ${row.isPlayer ? `is-player` : ``}">
+            <span>#${idx + 1} ${row.name}</span>
+            <span class="mono-num">${row.score} / 800</span>
+          </div>
+        `).join(``);
+      }
+
+      const contactGrid = document.getElementById(`sum-contact-grid`);
+      if (contactGrid) {
+        contactGrid.innerHTML = CHALLENGES.map((ch, idx) => {
+          const res = state.results[ch.id];
+          const thumb = capturedThumbnails.get(ch.id);
+          const mediaHtml = thumb
+            ? `<img class="contact-thumb" src="${thumb}" alt="${ch.title}">`
+            : res
+              ? `<div class="contact-thumb-empty">${res.focal}mm · ${res.orientation}</div>`
+              : `<div class="contact-thumb-empty">Pendent</div>`;
+          const scoreLabel = res ? `${res.score} pts` : `Sense foto`;
+          const starLabel = res ? `★`.repeat(res.stars) : `—`;
+          return `<button type="button" class="contact-card" onclick="openChallenge(${idx})">
+            ${mediaHtml}
+            <div class="contact-title">${idx + 1}. ${ch.shortName}</div>
+            <div class="contact-meta">
+              <span>${scoreLabel}</span>
+              <span style="color: var(--warning);">${starLabel}</span>
+            </div>
+          </button>`;
+        }).join(``);
+      }
+    }
+
+    function continueLeagueFromSummary() {
+      startOrResumeGame();
+    }
+
+    function resetLeague(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Prem un altre cop`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `Reiniciar lliga`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reiniciar lliga`;
+      }
+      state.results = {};
+      state.currentIdx = 0;
+      capturedThumbnails.clear();
+      persistAppState();
+      renderSummaryScreen();
+      renderHomeUI();
+    }
+
+    function exportLeagueReport() {
+      const lines = [
+        `FOTO-FILM CALELLA 3D — VERSIO LITE (RESUM LLIGA)`,
+        `==================================================`
+      ];
+      let sum = 0;
+      CHALLENGES.forEach((ch, i) => {
+        const r = state.results[ch.id];
+        if (r) {
+          sum += r.score;
+          const s = SHUTTER_STOPS[r.shutterIdx].label;
+          const a = APERTURE_STOPS[r.apertureIdx].label;
+          const iso = ISO_STOPS[r.isoIdx];
+          lines.push(`${i + 1}. ${ch.title}: ${r.score}/100 (${r.stars}*) [${r.focal}mm, ${s}s, ${a}, ISO ${iso}, ${r.orientation}]`);
+        } else {
+          lines.push(`${i + 1}. ${ch.title}: Pendent`);
+        }
+      });
+      lines.push(`--------------------------------------------------`);
+      lines.push(`Puntuacio total: ${sum} / 800`);
+      const txtContent = lines.join(`\n`);
+      const fname = `resum_lliga_fotofilm_calella.txt`;
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: txtContent,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: fname
+        });
+      } else {
+        const blob = new Blob([txtContent], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = fname;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    }
+
+    /* ==================================================================
+       11. PERSISTENCE VIA GEMINI NOTEBOOK SHIM API
+       ================================================================== */
+    async function persistAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          theme: state.theme,
+          currentIdx: state.currentIdx,
+          focal: state.focal,
+          orientation: state.orientation,
+          gridVisible: state.gridVisible,
+          shutterIdx: state.shutterIdx,
+          apertureIdx: state.apertureIdx,
+          isoIdx: state.isoIdx,
+          results: state.results
+        });
+      } catch (_err) {
+        // Silent fail in standalone preview
+      }
+    }
+
+    async function restoreAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.getAppState !== `function`) return;
+      try {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === `object`) {
+          if (saved.theme) state.theme = saved.theme;
+          if (typeof saved.currentIdx === `number`) state.currentIdx = saved.currentIdx;
+          if ([24, 50, 85].includes(saved.focal)) state.focal = saved.focal;
+          if (saved.orientation === `V` || saved.orientation === `H`) state.orientation = saved.orientation;
+          if (typeof saved.gridVisible === `boolean`) state.gridVisible = saved.gridVisible;
+          if (typeof saved.shutterIdx === `number`) state.shutterIdx = saved.shutterIdx;
+          if (typeof saved.apertureIdx === `number`) state.apertureIdx = saved.apertureIdx;
+          if (typeof saved.isoIdx === `number`) state.isoIdx = saved.isoIdx;
+          if (saved.results && typeof saved.results === `object`) state.results = saved.results;
+        }
+      } catch (_err) {
+        // Ignore if no saved state
+      }
+    }
+
+    async function bootstrapApp() {
+      await restoreAppState();
+      applyTheme(state.theme);
+      renderHomeUI();
+      initInteractions();
+      preloadAllAssets();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, bootstrapApp);
+  </script>
+</body>
+</html>
