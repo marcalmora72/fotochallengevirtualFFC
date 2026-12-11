@@ -459,6 +459,15 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: var(--space-sm);
     }
+    .player-name-field {
+      display: flex; flex-direction: column; gap: 4px; text-align: left;
+    }
+    .player-name-field input {
+      min-height: 48px; padding: 0 var(--space-md);
+      border-radius: var(--rounded); border: var(--hairline);
+      background: color-mix(in srgb, var(--surface-container-low) 88%, transparent);
+      color: var(--on-surface); font: inherit; font-size: 1rem;
+    }
     .home-score {
       margin-top: 4px;
       font-size: var(--subhead-size);
@@ -1485,6 +1494,11 @@
             </p>
 
             <div class="home-actions">
+              <label class="player-name-field">
+                <span class="data-label">Nom del participant</span>
+                <input type="text" id="player-name-input" maxlength="24" autocomplete="name"
+                       placeholder="Escriu el teu nom" oninput="setPlayerName(this.value)">
+              </label>
               <button type="button" class="btn btn-primary btn-jugar" id="btn-play-main" onclick="startOrResumeGame()">
                 Jugar
               </button>
@@ -1506,7 +1520,7 @@
           <details class="howto-panel" id="howto-panel" aria-label="Instruccions de com es juga">
             <summary class="title howto-title">Com es juga</summary>
             <ol class="howto-steps">
-              <li><strong>Comença la lliga.</strong> Prem <strong>Jugar</strong> i aniràs fent els 8 reptes de Calella, un darrere l'altre.</li>
+              <li><strong>Comença la lliga.</strong> Escriu el teu nom a la primera pàgina, perquè a la classificació hi surti el nom del participant, i prem <strong>Jugar</strong> i aniràs fent els 8 reptes de Calella, un darrere l'altre.</li>
               <li><strong>Enquadra.</strong> Arrossega la foto amb el dit, situa el motiu prop d'una intersecció de la regla dels terços, gira entre vertical i horitzontal i mou el <strong>dial d'objectiu, de 24 a 400 mm</strong>: 24 per a plans amples, 400 per acostar-te molt al detall.</li>
               <li><strong>Exposa.</strong> Toca obturació, diafragma o ISO i mou el dial fins que l'EV quedi prop de 0. Vigila: obturació massa lenta trepida i ISO massa alt fa soroll.</li>
               <li><strong>Dispara</strong> amb el botó rodó. El jurat puntua composició (30), enquadrament i òptica (25), exposició (25) i nitidesa (20): 100 punts i fins a 4 estrelles per repte. <strong>Compte:</strong> si gairebé no toques res i la foto s'assembla a l'original de partida, puntua poc; mou l'enquadrament, canvia d'òptica o gira-la per fer-la teva.</li>
@@ -1990,6 +2004,7 @@
     const state = {
       theme: `dark`,
       currentIdx: 0,
+      playerName: ``,
       focal: 50,
       orientation: `V`, // 'V' (2:3) or 'H' (3:2)
       gridVisible: true,
@@ -2426,6 +2441,9 @@
             : `Jugar`;
       }
 
+      const nameInput = document.getElementById(`player-name-input`);
+      if (nameInput && nameInput.value !== state.playerName) nameInput.value = state.playerName;
+
       const leagueBtn = document.getElementById(`btn-view-league-home`);
       if (leagueBtn) {
         leagueBtn.textContent = `Resum lliga (${doneCount}/8)`;
@@ -2649,6 +2667,18 @@
         gridBtn.classList.toggle(`is-active`, state.gridVisible);
         gridBtn.setAttribute(`aria-pressed`, String(state.gridVisible));
       }
+    }
+
+    function escapeHtml(t) {
+      return String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function displayName() {
+      const n = (state.playerName || ``).trim();
+      return n ? escapeHtml(n) : `Tu`;
+    }
+    function setPlayerName(v) {
+      state.playerName = String(v || ``).slice(0, 24);
+      persistAppState();
     }
 
     function setFocalLength(mm) {
@@ -3084,7 +3114,7 @@
         const subjectY = Math.round(ch.subject.y * 100);
         const board = [
           {
-            name: `Tu`,
+            name: displayName(),
             sub: `${result.focal}mm · la teva foto`,
             score: result.score,
             isPlayer: true,
@@ -3183,7 +3213,7 @@
       const rivalsList = document.getElementById(`sum-rivals-list`);
       if (rivalsList) {
         const board = [
-          { name: `Tu (${completed.length}/8 reptes)`, score: totalPts, isPlayer: true },
+          { name: `${displayName()} (${completed.length}/8 reptes)`, score: totalPts, isPlayer: true },
           ...RIVALS.map((r) => ({
             name: `${r.name} · ${r.specialty}`,
             score: CHALLENGES.reduce((acc, ch) => acc + ch.rivalScores[r.id], 0),
@@ -3301,6 +3331,7 @@
     function savedStateSnapshot() {
       return {
         theme: state.theme,
+        playerName: state.playerName,
         currentIdx: state.currentIdx,
         focal: state.focal,
         orientation: state.orientation,
@@ -3315,6 +3346,7 @@
     function applySavedState(saved) {
       if (!saved || typeof saved !== `object`) return;
       if (saved.theme === `light` || saved.theme === `dark`) state.theme = saved.theme;
+      if (typeof saved.playerName === `string`) state.playerName = saved.playerName.slice(0, 24);
       if (typeof saved.currentIdx === `number`) {
         state.currentIdx = Math.max(0, Math.min(CHALLENGES.length - 1, Math.floor(saved.currentIdx)));
       }
