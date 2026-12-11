@@ -6,6 +6,8 @@
   <meta name="artifact-type" content="tool">
   <meta name="design-style" content="aurora">
   <title>Foto-Film Calella 3D — Versió Lite</title>
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link rel="preload" as="image" href="./portada_fotofilm_calella_lite_9_16.jpeg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1301,7 +1303,7 @@
            ============================================================ -->
       <section class="screen is-active" id="screen-home" aria-label="Pantalla d'inici">
         <div class="home-bg-layer" aria-hidden="true">
-          <img class="home-bg-img" id="home-bg-img" alt="">
+          <img class="home-bg-img" id="home-bg-img" src="./portada_fotofilm_calella_lite_9_16.jpeg" alt="" fetchpriority="high" decoding="async">
           <div class="home-bg-scrim"></div>
         </div>
 
@@ -1317,7 +1319,7 @@
           <div class="home-hero">
             <div class="brand-lockup">
               <div class="brand-logo-wrap">
-                <img class="brand-logo-img" id="brand-logo-img" alt="Logo Foto-Film Calella">
+                <img class="brand-logo-img" id="brand-logo-img" src="./logo.svg" alt="Logo Foto-Film Calella" width="60" height="60" decoding="async">
               </div>
               <div>
                 <h1 class="title home-title">Foto-Film Calella 3D</h1>
@@ -1644,10 +1646,7 @@
         location: `Pl. de l'Església, 25 · IPA-8434`,
         styleInfo: `Barroc i neoclassicisme (s. XVIII) · Portada dels Apòstols i campanar octogonal`,
         filenames: [
-          `l01_Església_de_Santa_Maria_i_Sant_Nicolau.jpeg`,
-          `L01_Església_de_Santa_Maria_i_Sant_Nicolau.jpeg`,
-          `l01_Esglesia_de_Santa_Maria_i_Sant_Nicolau.jpeg`,
-          `L01_Esglesia_de_Santa_Maria_i_Sant_Nicolau.jpeg`
+          `L01_Església_de_Santa_Maria_i_Sant_Nicolau.jpeg`
         ],
         ambientEV: 13.5,
         lightLabel: `Llum dia · Plaça`,
@@ -1681,8 +1680,7 @@
         location: `Pg. de Mar · IPA-8430 · BCIL 2022`,
         styleInfo: `Balustrada neoclàssica, fanals històrics i plàtans vora la via R1`,
         filenames: [
-          `L03_Passeig_de_Mar_Manuel_Puigvert).jpeg`,
-          `L03_Passeig_de_Mar_Manuel_Puigvert.jpeg`
+          `L03_Passeig_de_Mar_Manuel_Puigvert).jpeg`
         ],
         ambientEV: 14.5,
         lightLabel: `Llum litoral intensa`,
@@ -2081,57 +2079,38 @@
     }
 
     /* ==================================================================
-       4. ASSET PRELOADER (./ and ./lite/ + manual file support)
+       4. ASSET PRELOADER (exact files only, all in parallel)
        ================================================================== */
-    function probeImagePaths(candidates) {
+    function loadImage(path) {
       return new Promise((resolve) => {
-        let idx = 0;
-        function tryNext() {
-          if (idx >= candidates.length) {
-            resolve(null);
-            return;
-          }
-          const path = candidates[idx++];
-          const img = new Image();
-          img.onload = () => {
-            resolve({ src: path, width: img.naturalWidth || 1200, height: img.naturalHeight || 900 });
-          };
-          img.onerror = tryNext;
-          img.src = path;
-        }
-        tryNext();
+        const img = new Image();
+        img.onload = () => resolve({ src: path, width: img.naturalWidth || 1200, height: img.naturalHeight || 900 });
+        img.onerror = () => resolve(null);
+        img.src = path;
       });
     }
 
     async function preloadAllAssets() {
-      // 1. Cover & Logo
-      const coverHit = await probeImagePaths([
-        `./portada_fotofilm_calella_lite_9_16.jpeg`,
-        `./lite/portada_fotofilm_calella_lite_9_16.jpeg`
-      ]);
-      const homeBgImg = document.getElementById(`home-bg-img`);
-      if (homeBgImg) {
-        homeBgImg.src = coverHit ? coverHit.src : createProceduralPortraitDataUrl();
-      }
+      const statusEl = document.getElementById(`preload-status-text`);
+      let loadedCount = 0;
+      const reportProgress = () => {
+        if (statusEl) statusEl.textContent = `Carregant les 8 fotografies… ${loadedCount}/8`;
+      };
+      reportProgress();
 
-      const logoHit = await probeImagePaths([
-        `./logo_foto_film_calella_q.jpg`,
-        `./lite/logo_foto_film_calella_q.jpg`
-      ]);
-      const logoImg = document.getElementById(`brand-logo-img`);
-      if (logoImg) {
-        logoImg.src = logoHit ? logoHit.src : createProceduralLogoDataUrl();
-      }
+      // Cover: already set in the HTML and preloaded in <head>;
+      // only fall back to the procedural cover if the file is missing.
+      const coverTask = loadImage(`./portada_fotofilm_calella_lite_9_16.jpeg`).then((hit) => {
+        if (!hit) {
+          const homeBgImg = document.getElementById(`home-bg-img`);
+          if (homeBgImg) homeBgImg.src = createProceduralPortraitDataUrl();
+        }
+      });
 
-      // 2. All 8 challenges (./ and ./lite/)
+      // All 8 challenges in parallel, one exact filename each.
       let realCount = 0;
-      const tasks = CHALLENGES.map(async (ch) => {
-        const candidates = [];
-        ch.filenames.forEach((fname) => {
-          candidates.push(`./${fname}`);
-          candidates.push(`./lite/${fname}`);
-        });
-        const hit = await probeImagePaths(candidates);
+      const challengeTasks = CHALLENGES.map(async (ch) => {
+        const hit = await loadImage(`./${ch.filenames[0]}`);
         if (hit) {
           realCount++;
           loadedChallengeImages.set(ch.id, {
@@ -2148,11 +2127,12 @@
             isRealFile: false
           });
         }
+        loadedCount++;
+        reportProgress();
       });
 
-      await Promise.all(tasks);
+      await Promise.all([coverTask, ...challengeTasks]);
 
-      const statusEl = document.getElementById(`preload-status-text`);
       if (statusEl) {
         statusEl.textContent = realCount === CHALLENGES.length
           ? `8/8 imatges locals carregades correctament`
