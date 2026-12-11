@@ -472,7 +472,21 @@
     .howto-title {
       margin: 0;
       font-size: var(--subhead-size);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
     }
+    .howto-title::-webkit-details-marker { display: none; }
+    .howto-title::after {
+      content: "+";
+      font-size: 1.4rem;
+      line-height: 1;
+      color: var(--on-surface-variant);
+    }
+    details.howto-panel[open] .howto-title::after { content: "−"; }
     .howto-steps {
       margin: 0;
       padding-left: 1.25rem;
@@ -1458,8 +1472,8 @@
             </div>
           </div>
 
-          <section class="howto-panel" id="howto-panel" aria-label="Instruccions de com es juga">
-            <h2 class="title howto-title">Com es juga</h2>
+          <details class="howto-panel" id="howto-panel" aria-label="Instruccions de com es juga">
+            <summary class="title howto-title">Com es juga</summary>
             <ol class="howto-steps">
               <li><strong>Tria un repte.</strong> Prem <strong>Jugar</strong> o toca un dels 8 llocs de Calella de sota.</li>
               <li><strong>Enquadra.</strong> Arrossega la foto amb el dit, situa el motiu prop d'una intersecció de la regla dels terços, gira entre vertical i horitzontal i tria l'òptica: 24, 50 o 85 mm.</li>
@@ -1469,7 +1483,7 @@
               <li><strong>Torna a l'inici quan vulguis.</strong> Un cop començada la lliga, prem la <strong>casa «Inici»</strong> de dalt del visor per sortir del repte sense perdre el progrés. Des de l'inici, amb <strong>Resum lliga</strong>, pots veure els punts i la classificació, el <strong>full de contactes amb les fotos que has entregat</strong> de cada repte, o <strong>reiniciar la lliga</strong> des del resum (cal prémer el botó dos cops; s'esborren els resultats).</li>
             </ol>
             <p class="howto-note">El progrés es guarda en aquest navegador: pots tancar i continuar la lliga més tard.</p>
-          </section>
+          </details>
 
           <div class="home-challenges-strip">
             <div class="challenges-strip-head">
