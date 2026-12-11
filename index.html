@@ -83,11 +83,11 @@
       --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
 
       /* Viewfinder & HUD tokens */
-      --viewfinder-matte: rgba(0, 0, 0, 0.90);
+      --viewfinder-matte: rgba(0, 0, 0, 0.10);
       --hud-ink: #edf3f5;
       --hud-ink-muted: #94a8b0;
-      --hud-surface: rgba(17, 26, 30, 0.86);
-      --hud-surface-strong: rgba(21, 32, 36, 0.94);
+      --hud-surface: rgba(17, 26, 30, 0.10);
+      --hud-surface-strong: rgba(21, 32, 36, 0.10);
       --hud-border: rgba(99, 199, 214, 0.25);
       --grid-line: rgba(255, 255, 255, 0.42);
       --grid-dot: rgba(99, 199, 214, 0.92);
@@ -652,7 +652,9 @@
       display: inline-flex;
     }
 
-    /* Visor Matte (90% black surround) + Framing Box */
+    .hud-top, .hud-bottom { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.55); }
+
+    /* Visor Matte (10% opaque surround, photo shows through) + Framing Box */
     .visor-layer {
       position: absolute;
       inset: 0;
@@ -667,7 +669,7 @@
     .viewfinder-box {
       position: relative;
       box-shadow: 0 0 0 9999px var(--viewfinder-matte);
-      border: 1px solid color-mix(in srgb, var(--pure-white) 55%, transparent);
+      border: 2px solid color-mix(in srgb, var(--pure-white) 85%, transparent);
       transition: width var(--dur-short) var(--ease-out), height var(--dur-short) var(--ease-out);
       pointer-events: none;
     }
