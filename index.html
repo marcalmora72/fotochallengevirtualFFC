@@ -1410,6 +1410,13 @@
       font-variant-numeric: tabular-nums;
       color: var(--primary);
     }
+    .rating-stars { display: flex; gap: 4px; justify-content: center; padding: var(--space-xs) 0; }
+    .rating-star {
+      background: none; border: 0; cursor: pointer;
+      font-size: 2.4rem; line-height: 1; padding: 6px;
+      color: var(--surface-container-high);
+    }
+    .rating-star.is-on { color: var(--warning); }
     .contact-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1847,6 +1854,19 @@
           </p>
         </div>
 
+        <div class="panel rating-panel">
+          <div class="data-label">Valora el joc</div>
+          <div class="rating-stars" role="radiogroup" aria-label="Valoració d'1 a 5 estrelles">
+            <button type="button" class="rating-star" data-rating="1" onclick="setRating(1)" aria-label="1 estrella">★</button>
+            <button type="button" class="rating-star" data-rating="2" onclick="setRating(2)" aria-label="2 estrelles">★</button>
+            <button type="button" class="rating-star" data-rating="3" onclick="setRating(3)" aria-label="3 estrelles">★</button>
+            <button type="button" class="rating-star" data-rating="4" onclick="setRating(4)" aria-label="4 estrelles">★</button>
+            <button type="button" class="rating-star" data-rating="5" onclick="setRating(5)" aria-label="5 estrelles">★</button>
+          </div>
+          <p class="tip-note" id="rating-note">Toca les estrelles per valorar el joc.</p>
+          <button type="button" class="btn btn-primary btn-full" onclick="sendRatingEmail()">Enviar valoració a info@fotofilmcalella.org</button>
+        </div>
+
         <div class="eval-actions">
           <button type="button" class="btn" onclick="exportLeagueReport()">Exportar resum</button>
           <button type="button" class="btn" id="btn-share-summary" onclick="shareGame(this)">Compartir</button>
@@ -2074,6 +2094,7 @@
       theme: `dark`,
       currentIdx: 0,
       playerName: ``,
+      rating: 0,
       focal: 50,
       orientation: `V`, // 'V' (2:3) or 'H' (3:2)
       gridMode: `tercos`, // tercos | auria | diagonals | centre | quadricula | sense
@@ -2791,6 +2812,42 @@
       const n = (state.playerName || ``).trim();
       return n ? escapeHtml(n) : `Tu`;
     }
+    function setRating(n) {
+      state.rating = Math.max(0, Math.min(5, Math.round(n)));
+      renderRating();
+      persistAppState();
+    }
+    function renderRating() {
+      document.querySelectorAll(`.rating-star`).forEach((el) => {
+        el.classList.toggle(`is-on`, Number(el.dataset.rating) <= state.rating);
+      });
+      const note = document.getElementById(`rating-note`);
+      if (note) note.textContent = state.rating
+        ? `La teva valoració: ${state.rating} de 5 estrelles.`
+        : `Toca les estrelles per valorar el joc.`;
+    }
+    function sendRatingEmail() {
+      if (!state.rating) {
+        const note = document.getElementById(`rating-note`);
+        if (note) note.textContent = `Tria primer quantes estrelles dones al joc.`;
+        return;
+      }
+      const done = Object.keys(state.results).length;
+      const pts = Object.values(state.results).reduce((a, r) => a + (r.score || 0), 0);
+      const version = document.querySelector(`.lite-badge`)?.textContent.trim() || `Versió Lite`;
+      const name = (state.playerName || ``).trim();
+      const subject = `Valoració Foto-Film Calella 3D Lite: ${state.rating}/5 estrelles`;
+      const body = [
+        `Hola,`,
+        ``,
+        `Valoro el joc Foto-Film Calella 3D (${version}) amb ${state.rating} de 5 estrelles: ${`★`.repeat(state.rating)}${`☆`.repeat(5 - state.rating)}`,
+        name ? `Participant: ${name}` : ``,
+        `Lliga: ${done}/8 reptes, ${pts}/800 punts.`,
+        ``,
+        `Comentaris: `
+      ].filter(Boolean).join(`\n`);
+      window.location.href = `mailto:info@fotofilmcalella.org?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
     function setPlayerName(v) {
       state.playerName = String(v || ``).slice(0, 24);
       persistAppState();
@@ -3357,6 +3414,7 @@
        ================================================================== */
     function openSummaryScreen() {
       renderSummaryScreen();
+      renderRating();
       showScreen(`screen-summary`);
     }
 
@@ -3498,6 +3556,7 @@
       return {
         theme: state.theme,
         playerName: state.playerName,
+        rating: state.rating,
         currentIdx: state.currentIdx,
         focal: state.focal,
         orientation: state.orientation,
@@ -3513,6 +3572,7 @@
       if (!saved || typeof saved !== `object`) return;
       if (saved.theme === `light` || saved.theme === `dark`) state.theme = saved.theme;
       if (typeof saved.playerName === `string`) state.playerName = saved.playerName.slice(0, 24);
+      if (Number.isFinite(saved.rating)) state.rating = Math.max(0, Math.min(5, Math.round(saved.rating)));
       if (typeof saved.currentIdx === `number`) {
         state.currentIdx = Math.max(0, Math.min(CHALLENGES.length - 1, Math.floor(saved.currentIdx)));
       }
