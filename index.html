@@ -1478,7 +1478,7 @@
               <li><strong>Tria un repte.</strong> Prem <strong>Jugar</strong> o toca un dels 8 llocs de Calella de sota.</li>
               <li><strong>Enquadra.</strong> Arrossega la foto amb el dit, situa el motiu prop d'una intersecció de la regla dels terços, gira entre vertical i horitzontal i tria l'òptica: 24, 50 o 85 mm.</li>
               <li><strong>Exposa.</strong> Toca obturació, diafragma o ISO i mou el dial fins que l'EV quedi prop de 0. Vigila: obturació massa lenta trepida i ISO massa alt fa soroll.</li>
-              <li><strong>Dispara</strong> amb el botó rodó. El jurat puntua composició (30), enquadrament i òptica (25), exposició (25) i nitidesa (20): 100 punts i fins a 4 estrelles per repte.</li>
+              <li><strong>Dispara</strong> amb el botó rodó. El jurat puntua composició (30), enquadrament i òptica (25), exposició (25) i nitidesa (20): 100 punts i fins a 4 estrelles per repte. <strong>Compte:</strong> si gairebé no toques res i la foto s'assembla a l'original de partida, puntua poc; mou l'enquadrament, canvia d'òptica o gira-la per fer-la teva.</li>
               <li><strong>Compara i millora.</strong> Veuràs la teva foto i les de la Marta, l'Oriol i la Laia del mateix lloc, cadascuna amb el seu enquadrament. <strong>Els altres jugadors, tot i tenir nom propi, són virtuals</strong>: són rivals creats per al joc, no persones reals ni socis de Foto-Film Calella. Repeteix el repte si vols pujar la nota i completa els 8 per al resum de la lliga.</li>
               <li><strong>Torna a l'inici quan vulguis.</strong> Un cop començada la lliga, prem la <strong>casa «Inici»</strong> de dalt del visor per sortir del repte sense perdre el progrés. Des de l'inici, amb <strong>Resum lliga</strong>, pots veure els punts i la classificació, el <strong>full de contactes amb les fotos que has entregat</strong> de cada repte, o <strong>reiniciar la lliga</strong> des del resum (cal prémer el botó dos cops; s'esborren els resultats).</li>
             </ol>
@@ -2910,7 +2910,17 @@
       if (f < 2.8 && state.focal === 24) techScore -= 2;
       techScore = Math.max(6, Math.min(20, techScore));
 
-      const total = Math.max(0, Math.min(100, compScore + opticsScore + expScore + techScore));
+      // 5. Semblança amb l'original: si gairebé no toques res i la foto
+      // s'assembla a l'enquadrament de partida, puntua poc. Cal fer-la teva:
+      // moure l'enquadrament, canviar d'òptica o girar-la.
+      const centerDist = Math.hypot(normLeft + normW / 2 - 0.5, normTop + normH / 2 - 0.5);
+      const centerClose = Math.max(0, 1 - centerDist / 0.30);
+      const focalFactor = state.focal === 50 ? 1 : state.focal === 24 ? 0.55 : 0.45;
+      const orientFactor = state.orientation === `V` ? 1 : 0.55;
+      const similarity = centerClose * focalFactor * orientFactor;
+      const similarityPenalty = Math.round(38 * Math.pow(similarity, 1.5));
+
+      const total = Math.max(0, Math.min(100, compScore + opticsScore + expScore + techScore - similarityPenalty));
       const stars = total >= 88 ? 4 : total >= 74 ? 3 : total >= 56 ? 2 : 1;
 
       // Constructive Catalan feedback
@@ -2927,6 +2937,9 @@
         tips.push(evOffset > 0
           ? `L'escena ha sortit massa clara (+${evOffset.toFixed(1)} EV): tanca diafragma o puja velocitat d'obturació.`
           : `L'escena ha quedat subexposada (${evOffset.toFixed(1)} EV): obre diafragma o baixa l'obturació.`);
+      }
+      if (similarityPenalty >= 10) {
+        tips.push(`La foto s'assembla massa a l'original de partida (−${similarityPenalty} punts): mou l'enquadrament, canvia d'òptica o gira-la per fer-la teva.`);
       }
       if (t > minSafeShutter) {
         tips.push(`Amb ${state.focal}mm convé disparar a 1/${Math.ceil(state.focal)}s o més ràpid per evitar trepidació.`);
@@ -2946,7 +2959,8 @@
           { label: `Composició i terços`, val: compScore, max: 30 },
           { label: `Enquadrament i òptica`, val: opticsScore, max: 25 },
           { label: `Exposició (EV)`, val: expScore, max: 25 },
-          { label: `Nitidesa i tècnica`, val: techScore, max: 20 }
+          { label: `Nitidesa i tècnica`, val: techScore, max: 20 },
+          ...(similarityPenalty > 0 ? [{ label: `Semblança amb l'original`, val: -similarityPenalty, max: 38 }] : [])
         ],
         feedback: tips.join(` `)
       };
@@ -3007,12 +3021,12 @@
       const breakdownEl = document.getElementById(`eval-breakdown-list`);
       if (breakdownEl) {
         breakdownEl.innerHTML = result.breakdown.map((b) => {
-          const pct = Math.round((b.val / b.max) * 100);
+          const pct = Math.max(0, Math.min(100, Math.round((b.val / b.max) * 100)));
           const tier = pct >= 80 ? `is-high` : pct >= 55 ? `is-mid` : `is-low`;
           return `<div class="breakdown-item">
             <div class="breakdown-head">
               <span>${b.label}</span>
-              <span class="mono-num">${b.val}/${b.max}</span>
+              <span class="mono-num">${b.val < 0 ? b.val : `${b.val}/${b.max}`}</span>
             </div>
             <div class="bar-track">
               <div class="bar-fill ${tier}" style="width: ${pct}%;"></div>
