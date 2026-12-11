@@ -492,6 +492,9 @@
       border-radius: var(--rounded-lg); overflow: hidden; background: #000;
     }
     .photo-zoom-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-zoom-frame.is-horizontal {
+      width: min(94vw, calc(78vh * 3 / 2)); aspect-ratio: 3 / 2;
+    }
     .photo-zoom-caption { color: #edf3f5; font-family: var(--font-label); font-size: var(--label-size); text-align: center; }
     .photo-zoom-close {
       position: absolute; top: 14px; right: 14px;
@@ -1335,6 +1338,8 @@
       border-color: var(--primary);
       color: var(--on-primary-container);
     }
+    .rivals-photo-grid.is-vertical .rival-photo-frame { aspect-ratio: 2 / 3; }
+    .rivals-photo-grid.is-horizontal .rival-photo-frame { aspect-ratio: 3 / 2; }
     .rival-photo-frame {
       aspect-ratio: 4 / 3;
       overflow: hidden;
@@ -2119,7 +2124,9 @@
       const row = currentRivalBoard[idx];
       const zoom = document.getElementById(`photo-zoom`);
       if (!row || !zoom) return;
-      document.getElementById(`photo-zoom-frame`).innerHTML = row.imgHtml;
+      const frame = document.getElementById(`photo-zoom-frame`);
+      frame.innerHTML = row.imgHtml;
+      frame.classList.toggle(`is-horizontal`, row.orientation === `H`);
       document.getElementById(`photo-zoom-caption`).innerHTML =
         `#${idx + 1} ${row.name} · ${row.sub} · ${row.score} pts`;
       zoom.hidden = false;
@@ -3254,6 +3261,7 @@
             sub: `${result.focal}mm · la teva foto`,
             score: result.score,
             isPlayer: true,
+            orientation: result.orientation,
             imgHtml: `<img src="${capturedUrl || sceneSrc}" alt="La teva foto de ${ch.title}">`
           },
           ...RIVALS.map((r, ri) => {
@@ -3263,13 +3271,14 @@
               sub: optic.label,
               score: ch.rivalScores[r.id],
               isPlayer: false,
+              orientation: result.orientation,
               imgHtml: `<img src="${sceneSrc}" alt="Foto de ${r.name} de ${ch.title}" style="object-position: ${Math.max(0, Math.min(100, subjectX + optic.offsetX))}% ${Math.max(0, Math.min(100, subjectY + optic.offsetY))}%; transform: scale(${optic.scale}); filter: ${optic.filter};">`
             };
           })
         ].sort((a, b) => b.score - a.score);
 
         currentRivalBoard = board;
-        rivalsEl.innerHTML = `<div class="rivals-photo-grid">` + board.map((row, idx) => `
+        rivalsEl.innerHTML = `<div class="rivals-photo-grid ${result.orientation === `H` ? `is-horizontal` : `is-vertical`}">` + board.map((row, idx) => `
           <article class="rival-photo-card ${row.isPlayer ? `is-player` : ``}" onclick="openPhotoZoom(${idx})" title="Toca per ampliar">
             <div class="rival-photo-frame">${row.imgHtml}</div>
             <div class="rival-photo-meta">
