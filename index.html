@@ -3063,7 +3063,7 @@
         return `<button type="button" class="drawer-item ${isCurrent ? `is-current` : ``} ${imported ? `is-imported` : ``}" onclick="openChallenge(${idx})">
           <div>
             <div class="data-label">Repte ${idx + 1}/8 · ${imported ? `Foto importada` : ch.lightLabel}</div>
-            <div style="font-weight: 600;">${ch.title}</div>
+            <div style="font-weight: 600;">${imported ? `Foto de la teva galeria` : ch.title}</div>
           </div>
           <span class="mono-num" style="font-size: var(--label-size);">${badge}</span>
         </button>`;
@@ -3466,7 +3466,7 @@
           const imported = !!loadedChallengeImages.get(ch.id)?.isImported;
           return `<button type="button" class="contact-card ${res ? `is-done` : `is-pending`} ${imported ? `is-imported` : ``}" onclick="openChallenge(${idx})">
             ${mediaHtml}
-            <div class="contact-title">${idx + 1}. ${ch.shortName}</div>
+            <div class="contact-title">${idx + 1}. ${imported ? `Foto importada` : ch.shortName}</div>
             <div class="contact-meta">
               <span>${scoreLabel}</span>
               <span style="color: var(--warning);">${starLabel}</span>
