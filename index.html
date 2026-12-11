@@ -1180,6 +1180,12 @@
       text-align: left;
       min-height: 52px;
     }
+    .drawer-item.is-imported {
+      border: 2px solid #e8a33d;
+      background: color-mix(in srgb, #e8a33d 18%, var(--surface-container));
+    }
+    .drawer-item.is-imported .data-label { color: #b07414; font-weight: 700; }
+    .contact-card.is-imported { outline: 2px solid #e8a33d; outline-offset: 1px; }
     .drawer-item.is-current {
       border-color: var(--primary);
       background: var(--primary-container);
@@ -1746,8 +1752,8 @@
             <button type="button" class="btn btn-sm" onclick="closeChallengeDrawer()">Tancar</button>
           </div>
           <div class="manual-upload-row">
-            <span class="data-label">Pujar o substituir JPEG local</span>
-            <button type="button" class="btn btn-sm" onclick="triggerManualUpload(true)">Triar foto per aquest repte</button>
+            <span class="data-label" id="manual-upload-label">Pujar o substituir JPEG local</span>
+            <button type="button" class="btn btn-sm" id="manual-upload-btn" onclick="triggerManualUpload(true)">Triar foto per aquest repte</button>
           </div>
           <div class="drawer-list" id="drawer-list"></div>
         </div>
@@ -2466,7 +2472,8 @@
                 src: dataUrl,
                 width: img.naturalWidth || 1200,
                 height: img.naturalHeight || 900,
-                isRealFile: true
+                isRealFile: true,
+                isImported: true
               });
 
               const statusEl = document.getElementById(`preload-status-text`);
@@ -2478,6 +2485,8 @@
               if (CHALLENGES[state.currentIdx].id === targetCh.id) {
                 loadChallengeIntoViewfinder(state.currentIdx, false);
               }
+              const drawer = document.getElementById(`challenge-drawer`);
+              if (drawer && drawer.classList.contains(`is-open`)) openChallengeDrawer();
             }
           };
           img.src = dataUrl;
@@ -2983,13 +2992,20 @@
       const listEl = document.getElementById(`drawer-list`);
       if (!drawer || !listEl) return;
 
+      const uploadLabel = document.getElementById(`manual-upload-label`);
+      const uploadBtn = document.getElementById(`manual-upload-btn`);
+      const currentImported = !!loadedChallengeImages.get(CHALLENGES[state.currentIdx].id)?.isImported;
+      if (uploadLabel) uploadLabel.textContent = currentImported ? `Foto importada de la teva galeria` : `Pujar o substituir JPEG local`;
+      if (uploadBtn) uploadBtn.textContent = currentImported ? `Foto importada · canviar-la` : `Triar foto per aquest repte`;
+
       listEl.innerHTML = CHALLENGES.map((ch, idx) => {
         const res = state.results[ch.id];
         const isCurrent = idx === state.currentIdx;
+        const imported = !!loadedChallengeImages.get(ch.id)?.isImported;
         const badge = res ? `${res.score}/100` : `Pendent`;
-        return `<button type="button" class="drawer-item ${isCurrent ? `is-current` : ``}" onclick="openChallenge(${idx})">
+        return `<button type="button" class="drawer-item ${isCurrent ? `is-current` : ``} ${imported ? `is-imported` : ``}" onclick="openChallenge(${idx})">
           <div>
-            <div class="data-label">Repte ${idx + 1}/8 · ${ch.lightLabel}</div>
+            <div class="data-label">Repte ${idx + 1}/8 · ${imported ? `Foto importada` : ch.lightLabel}</div>
             <div style="font-weight: 600;">${ch.title}</div>
           </div>
           <span class="mono-num" style="font-size: var(--label-size);">${badge}</span>
@@ -3389,7 +3405,8 @@
               : `<div class="contact-thumb-empty">Pendent</div>`;
           const scoreLabel = res ? `✓ Fet · ${res.score} pts` : `Pendent`;
           const starLabel = res ? `★`.repeat(res.stars) : `—`;
-          return `<button type="button" class="contact-card ${res ? `is-done` : `is-pending`}" onclick="openChallenge(${idx})">
+          const imported = !!loadedChallengeImages.get(ch.id)?.isImported;
+          return `<button type="button" class="contact-card ${res ? `is-done` : `is-pending`} ${imported ? `is-imported` : ``}" onclick="openChallenge(${idx})">
             ${mediaHtml}
             <div class="contact-title">${idx + 1}. ${ch.shortName}</div>
             <div class="contact-meta">
